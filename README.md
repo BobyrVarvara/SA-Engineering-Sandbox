@@ -1,4 +1,4 @@
-# SA Engineering Sandbox & Artifacts Base (!!! ОТКОРРЕТИРОВАТЬ)
+# SA Engineering Sandbox & Artifacts Base (!!! ОТКОРРЕКТИРОВАТЬ)
 
 Здесь собраны мои наработки и шаблоны
 
