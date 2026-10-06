@@ -35,16 +35,15 @@
 </details>
 
 <details>
-<summary>Нажмите, чтобы посмотреть Анализ предметной области</summary>
-
-<p align="center">
-
-[![Анализ предметной области](requirements/img/domainanalysis.jpg)](https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14)
-
-<br>
-<em>Анализ предметной области</em>
-</p>
-
+  <summary>Нажмите, чтобы посмотреть Анализ предметной области</summary>
+  
+  <p align="center">
+    <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14" target="_blank">
+      <img src="requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
+    </a>
+    <br>
+    <em>Анализ предметной области</em>
+  </p>
 </details>
 
 ## Формирование MindMap (Miro, Holst)
