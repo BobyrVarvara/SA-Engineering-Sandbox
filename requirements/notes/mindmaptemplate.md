@@ -24,25 +24,11 @@
 Докапывайтесь до сути бизнес-требований. Почему бизнес хочет именно эту кнопку? Чтобы собирать аналитику. Почему именно эту аналитику? Чтобы видеть отток пользователей. И так далее, пока не дойдете до реальной бизнес-ценности.
 
 <p align="center">
-  <!--  -->
-  <img src ="requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
-  <br>
-  <em> Анализ предметной области </em>
-</p>
-
-<p align="center">
   <a href="[Перейти на доску Miro](https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14)">
     <img src="/requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
   </a>
   <br>
   <em>Анализ предметной области</em>
-</p>
-
-<p align="center">
-  <!-- Здесь подгружается ваша готовая картинка из папки img -->
-  <img src="/diagrams/img/usecasediagram.png" alt="Use Case Диаграмма Системы Путешествий" width="800">
-  <br>
-  <em>Рисунок 1 — Диаграмма вариантов использования (Use Case)</em>
 </p>
 
 
