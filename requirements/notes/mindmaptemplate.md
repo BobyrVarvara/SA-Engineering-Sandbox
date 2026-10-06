@@ -35,6 +35,23 @@
 </details>
 <br>
 
+<details>
+  <summary> 🔍 Посмотреть MindMap Анализа предметной области.</summary>
+  
+  <p align="center">
+    <!-- Клик по картинке откроет сам файл изображения в репозитории GitHub -->
+    <a href="requirements/img/domainanalysis.jpg" target="_blank">
+      <img src="requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
+    </a>
+    <br><br>
+    <!-- Отдельная текстовая ссылка для перехода к интерактивному фрейму в Miro -->
+    🚀 <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14" target="_blank"><b>Открыть этот фрейм интерактивно в Miro</b></a>
+    <br>
+    <em>Анализ предметной области</em>
+  </p>
+</details>
+
+
 ## 🗺️ Формирование MindMap (Miro, Holst)
 ### Шаг 1: Формирование словаря и определение границ 
 На старте важно очертить рамки исследования и разобраться с терминами, чтобы избежать двусмысленности.
