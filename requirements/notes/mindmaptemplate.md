@@ -32,11 +32,19 @@
 
 <p align="center">
   <a href="[Перейти на доску Miro](https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14)">
-    <img src="requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
+    <img src="/requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
   </a>
   <br>
   <em>Анализ предметной области</em>
 </p>
+
+<p align="center">
+  <!-- Здесь подгружается ваша готовая картинка из папки img -->
+  <img src="/diagrams/img/usecasediagram.png" alt="Use Case Диаграмма Системы Путешествий" width="800">
+  <br>
+  <em>Рисунок 1 — Диаграмма вариантов использования (Use Case)</em>
+</p>
+
 
 ## Формирование MindMap (Miro, Holst)
 ### Шаг 1: Формирование словаря и определение границ 
