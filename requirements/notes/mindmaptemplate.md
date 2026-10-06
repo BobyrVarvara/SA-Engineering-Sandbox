@@ -24,33 +24,20 @@
 Докапывайтесь до сути бизнес-требований. Почему бизнес хочет именно эту кнопку? Чтобы собирать аналитику. Почему именно эту аналитику? Чтобы видеть отток пользователей. И так далее, пока не дойдете до реальной бизнес-ценности.
 
 <details>
-  <summary> 🔍 Посмотреть MindMap Анализа предметной области. Перейти в Miro. </summary>
-    <p align="center">
-    <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
-    </a>
-    <br>
-    <em>Анализ предметной области</em>
-  </p>
-</details>
-<br>
-
-<details>
   <summary> 🔍 Посмотреть MindMap Анализа предметной области.</summary>
   
-  <p align="center">
-    <!-- Клик по картинке откроет сам файл изображения в репозитории GitHub -->
+  <p align="center">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" target="_blank">
       <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
     </a>
     <br><br>
-    <!-- Отдельная текстовая ссылка для перехода к интерактивному фрейму в Miro -->
     <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14" target="_blank"><b>Открыть этот фрейм интерактивно в Miro</b></a>
     <br>
     <em>Анализ предметной области</em>
   </p>
 </details>
 
+<br>
 
 ## 🗺️ Формирование MindMap (Miro, Holst)
 ### Шаг 1: Формирование словаря и определение границ 
