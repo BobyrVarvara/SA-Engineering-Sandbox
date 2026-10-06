@@ -11,7 +11,7 @@
     <br>
   </p>
 
-
+<blockquote>
 <details>
   <summary> Пошаговый алгоритм анализа предметной области. </summary>
 	
@@ -63,7 +63,7 @@
     <br>
   </p>
 
-
+<blockquote>
 <details>
   <summary> Пошаговый алгоритм построения MindMap. </summary>
 	
