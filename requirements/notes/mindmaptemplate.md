@@ -53,7 +53,7 @@
   </p>
 
 
-💼 Пример MindMap
+🖼️ Пример MindMap
   
   <p align="center">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/4e080772118cbe4abc47543e345f252584c9b27b/requirements/img/mindmapexample.jpg" target="_blank">
