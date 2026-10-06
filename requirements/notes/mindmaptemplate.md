@@ -24,20 +24,8 @@
 Докапывайтесь до сути бизнес-требований. Почему бизнес хочет именно эту кнопку? Чтобы собирать аналитику. Почему именно эту аналитику? Чтобы видеть отток пользователей. И так далее, пока не дойдете до реальной бизнес-ценности.
 
 <details>
-  <summary> Посмотреть MindMap Анализа предметной области</summary>
-<p align="center">
-  <a href="[Перейти на доску Miro](https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14)">
-    <img src="/requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
-  </a>
-  <br>
-  <em>Анализ предметной области</em>
-</p>
-</details>
-
-<details>
-  <summary>Нажмите, чтобы посмотреть Анализ предметной области</summary>
-  
-  <p align="center">
+  <summary> **Посмотреть MindMap Анализа предметной области. Перейти в Miro.** </summary>
+    <p align="center">
     <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14" target="_blank">
       <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
     </a>
