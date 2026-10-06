@@ -61,5 +61,5 @@
 - [ ] Есть какие-либо ограничения по размеру отправляемых данных?
 - [ ] Кто может выгрузить обращения в файл?
 
-<a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686247143494&cot=14" target="_blank"><b>Открыть фрейм в Miro</b></a>
+<a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686247143494&cot=14" target="_blank"><b>Открыть фрейм в Miro</b></a> <br>
 <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/b3562f69880f2a3db12f3ae4b73c9323b5612300/requirements/img/interviewexample.jpg"><b>Открыть скрин в Github</b></a>
