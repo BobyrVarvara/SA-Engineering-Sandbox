@@ -1,6 +1,6 @@
-## Подготовка вопросов к интервью
+## 📋 Пример подготовки вопросов к интервью
 
- 📋 Пример интервью
+ 
   
   <p align="center">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/99e9e718996e3923f821ff2c78cfd98c2ee50ef7/requirements/img/interviewexample.jpg" target="_blank">
