@@ -33,7 +33,6 @@
     <br><br>
     <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14" target="_blank"><b>Открыть этот фрейм интерактивно в Miro</b></a>
     <br>
-    <em>Анализ предметной области</em>
   </p>
 </details>
 
