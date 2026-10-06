@@ -62,3 +62,4 @@
 - [ ] Кто может выгрузить обращения в файл?
 
 <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686247143494&cot=14" target="_blank"><b>Открыть фрейм в Miro</b></a>
+<a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686247143494&cot=14" target="_blank"><b>Открыть скрин в Github</b></a>
