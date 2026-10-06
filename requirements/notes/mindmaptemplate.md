@@ -1,4 +1,4 @@
-## Погружение в предметную область 
+## 🔍 Погружение в предметную область 
 
 ### Шаг 1: Сбор первичной информации
 * **Что искать:** Узнать  о предметной области ровно столько, чтобы иметь возможность задавать правильные вопросы. <br> Необходимо найти и изучить информациию, чтобы понять общую суть бизнеса (зачем эта сфера существует, как зарабатывает деньги). <br>
@@ -24,7 +24,7 @@
 Докапывайтесь до сути бизнес-требований. Почему бизнес хочет именно эту кнопку? Чтобы собирать аналитику. Почему именно эту аналитику? Чтобы видеть отток пользователей. И так далее, пока не дойдете до реальной бизнес-ценности.
 
 <details>
-  <summary> Посмотреть MindMap Анализа предметной области. Перейти в Miro. </summary>
+  <summary> 🔍 Посмотреть MindMap Анализа предметной области. Перейти в Miro. </summary>
     <p align="center">
     <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14" target="_blank">
       <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
@@ -34,7 +34,7 @@
   </p>
 </details>
 
-## Формирование MindMap (Miro, Holst)
+## 🗺️ Формирование MindMap (Miro, Holst)
 ### Шаг 1: Формирование словаря и определение границ 
 На старте важно очертить рамки исследования и разобраться с терминами, чтобы избежать двусмысленности.
 Нужно формировать глоссарий - выписывать слова и значения. <br>
@@ -94,7 +94,7 @@
   * подветка `Нефункциональные требования (NFR)` (время отклика, нагрузка). <br>
 
 <details>
-  <summary> Посмотреть шаблон MindMap. Перейти в Miro. </summary>
+  <summary> 🗺️ Посмотреть шаблон MindMap. Перейти в Miro. </summary>
     <p align="center">
     <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175169442&cot=14" target="_blank">
       <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" alt="Шаблон MindMap в Miro" width="800">
