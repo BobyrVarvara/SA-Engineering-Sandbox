@@ -25,7 +25,7 @@
 
 <p align="center">
   <!--  -->
-  <img notes ="requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
+  <img src ="requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
   <br>
   <em> Анализ предметной области </em>
 </p>
