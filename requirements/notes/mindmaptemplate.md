@@ -1,7 +1,7 @@
 ## Погружение в предметную область и формирование MindMap 
 ### Погружение в предметную область 
 <details>
-  <summary> 🔍 Посмотреть MindMap Анализа предметной области.</summary>
+  <summary> 🔍 MindMap Анализа предметной области.</summary>
   
   <p align="center">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" target="_blank">
@@ -42,7 +42,7 @@
 
 ### Формирование MindMap (Miro, Holst)
 <details>
-  <summary> 🗺️ Посмотреть шаблон MindMap. </summary>
+  <summary> 🗺️ Шаблон MindMap. </summary>
   
   <p align="center">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" target="_blank">
@@ -55,7 +55,7 @@
 </details>
 
 <details>
-  <summary> 💼 Посмотреть пример MindMap. </summary>
+  <summary> 💼 Пример MindMap. </summary>
   
   <p align="center">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/4e080772118cbe4abc47543e345f252584c9b27b/requirements/img/mindmapexample.jpg" target="_blank">
