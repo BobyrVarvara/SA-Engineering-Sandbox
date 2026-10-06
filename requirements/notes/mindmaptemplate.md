@@ -92,6 +92,15 @@
 * **Отражение в MindMap:** от центрального узла ветка `Правила и Ограничения`. <br>
   * подветка `Бизнес-правила` (например, «Заказ нельзя оплатить, если товар закончился»). <br>
   * подветка `Нефункциональные требования (NFR)` (время отклика, нагрузка). <br>
-___
 
+<details>
+  <summary> Посмотреть шаблон MindMap. Перейти в Miro. </summary>
+    <p align="center">
+    <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175169442&cot=14" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" alt="Шаблон MindMap в Miro" width="800">
+    </a>
+    <br>
+    <em>Шаблон MindMap в Miro</em>
+  </p>
+</details>
 
