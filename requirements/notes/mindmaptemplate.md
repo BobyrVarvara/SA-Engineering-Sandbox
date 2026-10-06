@@ -1,4 +1,16 @@
 ## 🔍 Погружение в предметную область 
+<details>
+  <summary> 🔍 Посмотреть MindMap Анализа предметной области.</summary>
+  
+  <p align="center">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
+    </a>
+    <br><br>
+    <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14" target="_blank"><b>Открыть этот фрейм интерактивно в Miro</b></a>
+    <br>
+  </p>
+</details>
 
 ### Шаг 1: Сбор первичной информации
 * **Что искать:** Узнать  о предметной области ровно столько, чтобы иметь возможность задавать правильные вопросы. <br> Необходимо найти и изучить информациию, чтобы понять общую суть бизнеса (зачем эта сфера существует, как зарабатывает деньги). <br>
@@ -23,22 +35,22 @@
 5.  **Метод пяти «Почему?»** <br>
 Докапывайтесь до сути бизнес-требований. Почему бизнес хочет именно эту кнопку? Чтобы собирать аналитику. Почему именно эту аналитику? Чтобы видеть отток пользователей. И так далее, пока не дойдете до реальной бизнес-ценности.
 
+<br>
+
+## 🗺️ Формирование MindMap (Miro, Holst)
 <details>
-  <summary> 🔍 Посмотреть MindMap Анализа предметной области.</summary>
+  <summary> 🗺️ Посмотреть шаблон MindMap. </summary>
   
   <p align="center">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/98019826a4181ad1790918bf08c65d46cf050f37/requirements/img/domainanalysis.jpg" alt="Анализ предметной области" width="800">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" alt="Шаблон MindMap в Miro" width="800">
     </a>
     <br><br>
-    <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175355945&cot=14" target="_blank"><b>Открыть этот фрейм интерактивно в Miro</b></a>
+    <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175169442&cot=14" target="_blank"><b>Открыть этот фрейм интерактивно в Miro</b></a>
     <br>
   </p>
 </details>
 
-<br>
-
-## 🗺️ Формирование MindMap (Miro, Holst)
 ### Шаг 1: Формирование словаря и определение границ 
 На старте важно очертить рамки исследования и разобраться с терминами, чтобы избежать двусмысленности.
 Нужно формировать глоссарий - выписывать слова и значения. <br>
@@ -97,27 +109,6 @@
   * подветка `Бизнес-правила` (например, «Заказ нельзя оплатить, если товар закончился»). <br>
   * подветка `Нефункциональные требования (NFR)` (время отклика, нагрузка). <br>
 
-<details>
-  <summary> 🗺️ Посмотреть шаблон MindMap. Перейти в Miro. </summary>
-    <p align="center">
-    <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175169442&cot=14" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" alt="Шаблон MindMap в Miro" width="800">
-    </a>
-    <br>
-    <em>Шаблон MindMap в Miro</em>
-  </p>
-</details>
 
-<details>
-  <summary> 🗺️ Посмотреть шаблон MindMap. </summary>
-  
-  <p align="center">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" alt="Шаблон MindMap в Miro" width="800">
-    </a>
-    <br><br>
-    <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686175169442&cot=14" target="_blank"><b>Открыть этот фрейм интерактивно в Miro</b></a>
-    <br>
-  </p>
-</details>
+
 
