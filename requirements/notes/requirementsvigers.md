@@ -44,6 +44,20 @@
   
 <details>
 <summary><b>Требования по нефункциональному характеру </b></summary>
+<blockquote>
+    
+<details>
+<summary><b>ззз</b></summary>
+</details>
+<details>
+<summary><b>ззз</b></summary>
+</details>
+<details>
+<summary><b>ззз</b></summary>
+</details>
+    
+</blockquote>
+</details>
 </details>
  
 </blockquote>
