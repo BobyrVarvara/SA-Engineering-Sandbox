@@ -4,7 +4,7 @@
 
 <details>
 <summary><b> Классификация требований по уровню </b></summary>
-
+<blockquote>
 <details>
 <summary><b> 1. Бизнес-требования </b></summary>
 </details>
@@ -17,4 +17,5 @@
 <summary><b> 3. Уровень реализации </b></summary> 
 </details>
 
+</blockquote>
 </details>
