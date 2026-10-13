@@ -19,3 +19,21 @@
 
 </blockquote>
 </details>
+
+<details>
+<summary><b> Классификация требований по характеру </b></summary>
+<blockquote>
+<details>
+<summary><b> 1. Бизнес-требования </b></summary>
+</details>
+  
+<details>
+<summary><b> 2. Пользовательские требования </b></summary>
+</details>
+    
+<details>
+<summary><b> 3. Уровень реализации </b></summary> 
+</details>
+
+</blockquote>
+</details>
