@@ -5,6 +5,7 @@
 <details>
 <summary><b> Классификация требований по уровню </b></summary>
 <blockquote>
+
 <details>
 <summary><b> 1. Бизнес-требования </b></summary>
 </details>
@@ -23,17 +24,29 @@
 <details>
 <summary><b> Классификация требований по характеру </b></summary>
 <blockquote>
+
 <details>
-<summary><b> 1. Бизнес-требования </b></summary>
+<summary><b> Требования по функциональному характеру </b></summary>
+  <blockquote>
+    
+    <details>
+    <summary><b> ззз </b></summary>
+    </details>
+    
+    <details>
+    <summary><b> ззз </b></summary>
+    </details>
+    
+    <details>
+    <summary><b> ззз </b></summary>
+    </details>
+    
+  </blockquote>
 </details>
   
 <details>
-<summary><b> 2. Пользовательские требования </b></summary>
+<summary><b> Требования по нефункциональному характеру я </b></summary>
 </details>
-    
-<details>
-<summary><b> 3. Уровень реализации </b></summary> 
-</details>
-
+ 
 </blockquote>
 </details>
