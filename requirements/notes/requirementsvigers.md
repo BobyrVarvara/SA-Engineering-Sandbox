@@ -50,3 +50,24 @@
  
 </blockquote>
 </details>
+
+%%MAGIT_PARSER_PROTECT%%```html
+<details>
+<summary><b>1. Главный уровень (Родитель)</b></summary>
+<blockquote>
+
+  <details>
+  <summary><b>1.1. Второй уровень (Вложенный)</b></summary>
+  <blockquote>
+
+    <details>
+    <summary><b>1.1.1. Третий уровень (Глубокий)</b></summary>
+    Текст или контент третьего уровня.
+    </details>
+
+  </blockquote>
+  </details>
+
+</blockquote>
+</details>
+%%MAGIT_PARSER_PROTECT%%```
