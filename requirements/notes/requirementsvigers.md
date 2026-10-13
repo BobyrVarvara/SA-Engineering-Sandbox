@@ -7,20 +7,14 @@
 
 <details>
 <summary><b> 1. Бизнес-требования </b></summary>
-  
-  
 </details>
   
 <details>
 <summary><b> 2. Пользовательские требования </b></summary>
-  
-  
 </details>
     
 <details>
-<summary><b> 3. Уровень реализации </b></summary>
-  
-  
+<summary><b> 3. Уровень реализации </b></summary> 
 </details>
 
 </details>
