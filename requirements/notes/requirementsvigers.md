@@ -22,28 +22,28 @@
 </details>
 
 <details>
-<summary><b> Классификация требований по характеру </b></summary>
+<summary><b>Классификация требований по характеру </b></summary>
 <blockquote>
 
 <details>
-<summary><b> Требования по функциональному характеру </b></summary>
-  <blockquote>
+<summary><b>Требования по функциональному характеру </b></summary>
+<blockquote>
     
-    <details>
-    <summary><b> ззз </b></summary>
-    </details>
-        <details>
-    <summary><b> ззз </b></summary>
-    </details>
-        <details>
-    <summary><b> ззз </b></summary>
-    </details>
+<details>
+<summary><b>ззз</b></summary>
+</details>
+<details>
+<summary><b>ззз</b></summary>
+</details>
+<details>
+<summary><b>ззз</b></summary>
+</details>
     
-  </blockquote>
+</blockquote>
 </details>
   
 <details>
-<summary><b> Требования по нефункциональному характеру я </b></summary>
+<summary><b>Требования по нефункциональному характеру </b></summary>
 </details>
  
 </blockquote>
