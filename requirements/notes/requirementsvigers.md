@@ -30,13 +30,13 @@
 <blockquote>
     
 <details>
-<summary><b>ззз</b></summary>
+<summary><b>Бизнес-требования</b></summary>
 </details>
 <details>
-<summary><b>ззз</b></summary>
+<summary><b>Пользовательские требования</b></summary>
 </details>
 <details>
-<summary><b>ззз</b></summary>
+<summary><b>Функциональные требования</b></summary>
 </details>
     
 </blockquote>
@@ -47,13 +47,19 @@
 <blockquote>
     
 <details>
-<summary><b>ззз</b></summary>
+<summary><b>Бизнес-правила</b></summary>
 </details>
 <details>
-<summary><b>ззз</b></summary>
+<summary><b>Системные требования</b></summary>
 </details>
 <details>
-<summary><b>ззз</b></summary>
+<summary><b>Атрибуты качества</b></summary>
+</details>
+<details>
+<summary><b>Внешние системы и интерфейсы</b></summary>
+</details>
+<details>
+<summary><b>Ограничения</b></summary>
 </details>
     
 </blockquote>
@@ -63,24 +69,4 @@
 </blockquote>
 </details>
 
-
-
-<details>
-<summary><b>1. Главный уровень (Родитель)</b></summary>
-<blockquote>
-
-<details>
-<summary><b>1.1. Второй уровень (Вложенный)</b></summary>
-<blockquote>
-
-<details>
-<summary><b>1.1.1. Третий уровень (Глубокий)</b></summary>
-Текст или контент третьего уровня.
-</details>
-
-</blockquote>
-</details>
-
-</blockquote>
-</details>
 
