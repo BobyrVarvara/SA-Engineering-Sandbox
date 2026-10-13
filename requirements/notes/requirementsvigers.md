@@ -32,12 +32,10 @@
     <details>
     <summary><b> ззз </b></summary>
     </details>
-    
-    <details>
+        <details>
     <summary><b> ззз </b></summary>
     </details>
-    
-    <details>
+        <details>
     <summary><b> ззз </b></summary>
     </details>
     
@@ -50,6 +48,8 @@
  
 </blockquote>
 </details>
+
+
 
 <details>
 <summary><b>1. Главный уровень (Родитель)</b></summary>
