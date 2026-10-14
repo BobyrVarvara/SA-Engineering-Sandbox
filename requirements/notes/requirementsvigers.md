@@ -91,7 +91,7 @@
   5. *Архитектурное:* Взаимодействие между микросервисами должно быть реализовано асинхронно через брокер сообщений Apache Kafka.
 </details>
 
-  <p align="right">    
+  <p align="left">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/42cac9595c69382d81553b60b1c8a42a6596b6af/requirements/img/requirementsvigers.jpg" target="_blank">
       <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/42cac9595c69382d81553b60b1c8a42a6596b6af/requirements/img/requirementsvigers.jpg" alt="Классификация по Вигерсу" width="800">
     </a>
