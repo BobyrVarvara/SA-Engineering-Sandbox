@@ -92,8 +92,8 @@
 </details>
 
   <p align="center">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a50669508df17a68dff55ce27b6ee1da4fab95ca/requirements/img/mindmaptemplate.jpg" alt="Шаблон MindMap в Miro" width="800">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/42cac9595c69382d81553b60b1c8a42a6596b6af/requirements/img/requirementsvigers.jpg" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/42cac9595c69382d81553b60b1c8a42a6596b6af/requirements/img/requirementsvigers.jpg" alt="Классификация по Вигерсу" width="800">
     </a>
     <br>
   </p>
