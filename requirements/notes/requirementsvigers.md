@@ -4,11 +4,6 @@
 Шпаргалка для систематизации и валидации требований
 
 
-
-<details>
-<summary><b> </b></summary>
-</details>
-
 <details>
 <summary><b> 1. Бизнес-требования (Business Requirements) </b></summary>
 
