@@ -115,7 +115,7 @@
 
   <p align="left">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/4f23dca17b15253f9ec75c0898383bceed31983e/requirements/img/requirements-vigers.jpg" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/4f23dca17b15253f9ec75c0898383bceed31983e/requirements/img/requirements-vigers.jpg" alt="Классификация по Вигерсу" width="1100">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/4f23dca17b15253f9ec75c0898383bceed31983e/requirements/img/requirements-vigers.jpg" alt="Классификация по Вигерсу" width="2000">
     </a>
     <br>
   </p>
