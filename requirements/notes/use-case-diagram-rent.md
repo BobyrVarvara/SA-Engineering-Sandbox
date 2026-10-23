@@ -25,7 +25,11 @@
 
 ---
 
-**Визуализация диаграммы**
-
+<p align="center">
+  
+  <img src="/requirements/img/use-case-diagram-rent.png" alt="Use Case диаграмма для сервиса краткосрочной аренды жилья" width="800">
+  <br>
+  <em> Use Case диаграмма для сервиса краткосрочной аренды жилья </em>
+</p>
 
 ![UML Use Case Diagram](./img/use-case-diagram-rent.png)
