@@ -1,6 +1,6 @@
 ### Погружение в предметную область 
 
-🔍 MindMap Анализа предметной области
+MindMap Анализа предметной области
   
   <p align="center">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/bb084f00c878c92cf7c1a624e49a0032e244bc61/requirements/img/domain-analysis.jpg" target="_blank">
