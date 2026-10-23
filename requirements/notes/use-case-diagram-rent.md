@@ -28,4 +28,4 @@
 **Визуализация диаграммы**
 
 
-![UML Use Case Diagram](./img/use-case-rent.png)
+![UML Use Case Diagram](./img/use-case-diagram-rent.png)
