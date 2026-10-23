@@ -45,3 +45,9 @@
 💡 Заполняйте схему справа налево. Сначала разберитесь, **для кого** (Сегменты) и **что** (Ценность) вы делаете, затем — **как** (Каналы и Отношения), и только потом переходите к ресурсоемкой левой части (Партнеры, Расходы).
 </details>
 
+<p align="center">
+  
+  <img src="/requirements/img/business-model-canvas-template.png" alt="The Business Model Canvas template" width="800">
+  <br>
+  <em> The Business Model Canvas template </em>
+</p>
