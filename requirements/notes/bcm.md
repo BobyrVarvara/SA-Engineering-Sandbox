@@ -15,50 +15,58 @@
 | **Revenue Streams** (Потоки доходов) | • Полная оплата<br>• Реферальная система<br>• Подписка / рассрочка |
 
 
-graph TD
-    subgraph KP [Key Partners]
-        kp1(HR-агентства)
-        kp2(Аутсорс юристов/бухгалтерии)
-        kp3(Платформы приложений)
-    end
-    subgraph KA [Key Activities]
-        ka1(Разработка и поддержка ИТ)
-        ka2(Операционная деятельность)
-    end
-    subgraph VP [Value Propositions]
-        vp1(Фильтры для обработки фото)
-        vp2(Пресеты для массовой обработки)
-        vp3(Эффект инстаграмной картинки)
-    end
-    subgraph CR [Customer Relationships]
-        cr1(Чат-бот + живой менеджер)
-        cr2(Персональные фичи и скидки)
-    end
-    subgraph CS [Customer Segments]
-        cs1(<b>Тревел-блогеры</b>)
-    end
-    subgraph KR [Key Resources]
-        kr1(ИТ-инфраструктура)
-        kr2(Эксперты и контент)
-    end
-    subgraph CH [Channels]
-        ch1(Соцсети и таргет)
-        ch2(Контекстная реклама и видеообзоры)
-    end
-    subgraph COST [Cost Structure]
-        co1(ФОТ команды разработки)
-        co2(Операционные расходы и налоги)
-    end
-    subgraph REV [Revenue Streams]
-        re1(Подписка / Рассрочка)
-        re2(Полная оплата / Рефералки)
+flowchart TD
+    subgraph KP [Ключевые партнеры / Key Partners]
+        kp1[HR-агентства]
+        kp2[Аутсорс юристов и бухгалтерии]
+        kp3[Платформы приложений AppStore / Google Play]
     end
 
-    %% Связи для наглядности (опционально)
+    subgraph KA [Ключевые активности / Key Activities]
+        ka1[Разработка и поддержка IT-инфраструктуры]
+        ka2[Операционная деятельность и маркетинг]
+    end
+
+    subgraph KR [Ключевые ресурсы / Key Resources]
+        kr1[IT-платформа и сервера]
+        kr2[Эксперты и база контента]
+    end
+
+    subgraph VP [Ценностные предложения / Value Propositions]
+        vp1[Фильтры для быстрой обработки фото]
+        vp2[Пресеты для массовой коррекции]
+        vp3[Результат: красивый визуал в один клик]
+    end
+
+    subgraph CR [Взаимоотношения / Customer Relationships]
+        cr1[Чат-бот + оперативная поддержка менеджера]
+        cr2[Персональные скидки и умные рекомендации]
+    end
+
+    subgraph CH [Каналы сбыта / Channels]
+        ch1[Социальные сети и таргетированная реклама]
+        ch2[Контекстная реклама и видеообзоры]
+    end
+
+    subgraph CS [Сегменты клиентов / Customer Segments]
+        cs1[Основной сегмент: Тревел-блогеры]
+    end
+
+    subgraph COST [Структура затрат / Cost Structure]
+        co1[ФОТ команды разработки и аналитики]
+        co2[Операционные расходы и налоги]
+    end
+
+    subgraph REV [Потоки доходов / Revenue Streams]
+        re1[Подписочная модель и рассрочка]
+        re2[Разовая полная оплата и рефералки]
+    end
+
+    %% Связи для логики
     KP --> KA
     KA --> VP
     KR --> VP
     VP --> CR
     CR --> CS
     CH --> CS
-    COST --> REV
+    COST --- REV
