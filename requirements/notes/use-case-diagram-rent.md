@@ -32,4 +32,3 @@
   <em> Use Case диаграмма для сервиса краткосрочной аренды жилья </em>
 </p>
 
-![UML Use Case Diagram](./img/use-case-diagram-rent.png)
