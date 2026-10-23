@@ -1,5 +1,5 @@
 ### Формирование MindMap (Miro, Holst)
-🗺️ Шаблон MindMap
+Шаблон MindMap
 
   <p align="center">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/afd574f0a335a642c39536afe92870ee46435a43/requirements/img/mindmap-template.jpg" target="_blank">
