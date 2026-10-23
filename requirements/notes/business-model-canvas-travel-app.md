@@ -12,7 +12,7 @@
 
 <p align="center">
   
-  <img src="/requirements/img/business-model-canvas-travel-app.jpg" alt="Business Model Canvas" width="800">
+  <img src="/requirements/img/business-model-canvas-travel-app.jpg" alt="The Business Model Canvas" width="800">
   <br>
-  <em> Business Model Canvas </em>
+  <em> The Business Model Canvas </em>
 </p>
