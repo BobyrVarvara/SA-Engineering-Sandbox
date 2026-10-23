@@ -15,6 +15,7 @@
 | **Revenue Streams** (Потоки доходов) | • Полная оплата<br>• Реферальная система<br>• Подписка / рассрочка |
 
 
+```mermaid
 flowchart TD
     subgraph KP [Ключевые партнеры / Key Partners]
         kp1[HR-агентства]
@@ -62,7 +63,6 @@ flowchart TD
         re2[Разовая полная оплата и рефералки]
     end
 
-    %% Связи для логики
     KP --> KA
     KA --> VP
     KR --> VP
@@ -70,3 +70,4 @@ flowchart TD
     CR --> CS
     CH --> CS
     COST --- REV
+```
