@@ -15,5 +15,7 @@ _____
 
 Business canvas model <br>
 
+UML class diagram <br>
+
 
 
