@@ -33,7 +33,7 @@
 
   <p align="left">    
     <a href="https://github.com/BobyrVarvara/Guide/blob/0294494ac7d6bb78812f92f3631acada5e18caeb/img/activity-diagram.png">
-      <img src="https://github.com/BobyrVarvara/Guide/blob/0294494ac7d6bb78812f92f3631acada5e18caeb/img/activity-diagram.png" alt=" Диаграмма активности для поддержки топливных карт)" width="1800">
+      <img src="https://github.com/BobyrVarvara/Guide/blob/0294494ac7d6bb78812f92f3631acada5e18caeb/img/activity-diagram.png" alt=" Диаграмма активности для поддержки топливных карт)" width="90%">
     </a>
     <br>
   </p>
