@@ -39,6 +39,17 @@
 
 *Граница проектирования (System Boundary) — программное обеспечение фотоавтомата. Внешний банковский эквайринг и сервера Instagram Graph API вынесены как Secondary Actors (Внешние системы), так как взаимодействие с ними носит интеграционный характер.*
 
+  <p align="left">    
+    <a href="" target="_blank">
+      <img src=""  width="100%">
+    </a>
+    <br>
+  </p>
+  
+<blockquote>
+<details>
+<summary><b>plantuml</b></summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -81,9 +92,23 @@ UC_Pay --> Bank
 @endum
 ```
 
+</details>
+</blockquote>
+
 **2.2. Интеграционная диаграмма последовательности (UML Sequence Diagram)**
 
 Диаграмма описывает асинхронное взаимодействие компонентов ПО автомата, API платежного шлюза (эквайринга) и внешнего API социальной сети при обработке happy-path сценария.
+
+  <p align="left">    
+    <a href="" target="_blank">
+      <img src=""  width="100%">
+    </a>
+    <br>
+  </p>
+
+<blockquote>
+<details>
+<summary><b>plantuml</b></summary>
 
 ```plantuml
 @startuml
@@ -128,7 +153,8 @@ App -> UI: Закрывает страницу Instagram и возвращает
 
 @endum
 ```
-
+</details>
+</blockquote>
 ---
 
 **3. Спецификация варианта использования UC-001**
