@@ -57,16 +57,6 @@ skinparam handwritten false
 skinparam monochrome false
 skinparam shadowing false
 
-skinparam actor {
-    BackgroundColor #F0F0F0
-    BorderColor #333333
-}
-skinparam usecase {
-    BackgroundColor #F9F9F9
-    BorderColor #999999
-    ArrowColor #333333
-}
-
 actor "Пользователь" as User
 actor "Банковский эквайринг" as Bank <<External System>>
 actor "Instagram Graph API" as InstaAPI <<External System>>
@@ -84,11 +74,13 @@ User --> UC_Print
 UC_Print ..> UC_Pack : <<include>>
 UC_Print ..> UC_Pay : <<include>>
 
-UC_Insta --|> UC_Print : <<extend>>
-UC_Usb --|> UC_Print : <<extend>>
+' Исправленное направление стрелок extend (от базового к расширениям)
+UC_Print ..> UC_Insta : <<extend>>
+UC_Print ..> UC_Usb : <<extend>>
 
-UC_Insta --> InstaAPI
-UC_Pay --> Bank
+' Исправленная связь с внешними системами (линия без стрелки на конце)
+UC_Insta -- InstaAPI
+UC_Pay -- Bank
 @endum
 ```
 
