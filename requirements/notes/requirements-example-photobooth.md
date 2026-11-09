@@ -92,8 +92,8 @@ UC_Pay -- Bank
 Диаграмма описывает асинхронное взаимодействие компонентов ПО автомата, API платежного шлюза (эквайринга) и внешнего API социальной сети при обработке happy-path сценария.
 
   <p align="left">    
-    <a href="" target="_blank">
-      <img src=""  width="100%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/5a48a95e49160a0ab5b3310d6cc217b759d59535/requirements/img/sequence%20-diagram-photobooth.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/5a48a95e49160a0ab5b3310d6cc217b759d59535/requirements/img/sequence%20-diagram-photobooth.png"  width="80%">
     </a>
     <br>
   </p>
@@ -120,28 +120,62 @@ participant "Платежный терминал" as Bank
 
 == 1. Авторизация и выбор фото ==
 User -> UI: Выбирает источник "Instagram" и вводит логин
+activate UI
 UI -> App: Передает введенный логин
+activate App
 App -> Insta: Запрашивает фотографии открытого профиля
-Insta --> App: Возвращает фотографии пользователя
-App -> UI: Отображает сетку снимков на экране
+activate Insta
+
+alt Профиль открыт (Успешный сценарий)
+    Insta --> App: Возвращает фотографии пользователя
+    App -> UI: Отображает сетку снимков на экране
+else Профиль приватный / ошибка доступа [Исключение]
+    Insta --> App: Ошибка доступа (HTTP 403)
+    deactivate Insta
+    App -> UI: Выводит ошибку: "Профиль закрыт настройками приватности"
+end
+deactivate App
+deactivate UI
 
 == 2. Оформление заказа и Оплата ==
 User -> UI: Выбирает фотографии и нажимает "Оплатить"
+activate UI
 UI -> App: Передает состав заказа и сумму
+activate App
 App -> App: Проверяет наличие бумаги в лотке
 App -> Bank: Отправляет команду "Инициировать оплату"
+activate Bank
 Bank --> UI: Отображает на POS-терминале: "Приложите карту"
+deactivate App
+deactivate UI
 
 User -> Bank: Прикладывает карту или смартфон
+activate Bank
 Bank -> Bank: Списывает средства со счета
-Bank --> App: Передает сигнал: "Оплата прошла успешно"
+
+alt Транзакция одобрена банком (Успешный сценарий)
+    Bank --> App: Передает сигнал: "Оплата прошла успешно"
+else Транзакция отклонена / недостаточно средств [Исключение]
+    Bank --> App: Сигнал ошибки: "Транзакция отклонена"
+    deactivate Bank
+    activate App
+    App -> UI: Выводит сообщение: "Ошибка оплаты. Попробуйте другую карту"
+    deactivate App
+end
 
 == 3. Печать и завершение сессии ==
+activate App
 App -> UI: Выводит сообщение: "Оплата принята. Начинаем печать..."
-App -> Printer: Отправляет файлы в очередь печати
+activate UI
+App -> Printer: Отправить файлы в очередь печати
+activate Printer
 Printer -> Printer: Печатает листы и выдает в лоток
+Printer --> App: Сигнал завершения печати
+deactivate Printer
 App -> App: Удаляет кэш фотографий и токены сессии для безопасности
 App -> UI: Закрывает страницу Instagram и возвращается на главный экран
+deactivate UI
+deactivate App
 
 @endum
 ```
