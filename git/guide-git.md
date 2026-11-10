@@ -17,7 +17,7 @@
 |Настроить email для подписи ко всем изменениям в проекте| git config --global user.email "" |   |
 |Проверить, что все настройки применились  | git config --global --list  |   |
 |Установить правильное окончание строк   | git config --global core.autocrlf true  <br>git config --global core.safecrlf warn <br>git config --global core.quotepath off|   |
-|Установить имя основной ветки по умолчанию   |  |   |
+|Установить имя основной ветки по умолчанию   |git config --global init.defaultBranch main  |   |
 |   |  |   |
 |   |  |   |
 |   |  |   |
