@@ -31,6 +31,7 @@
   </p>
 ```html
 </details>
+</details>
 
 <details>
 <summary><b> Списки </b></summary>
