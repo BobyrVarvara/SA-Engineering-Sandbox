@@ -21,7 +21,7 @@
 |Узнать подробную подсказку по всем доступным командам|git help -g  |   |
 |Узнать подсказку по конкретной команде|git help *команда*  |Например *git help **config*** , открыть в браузере, для выхода **q**   |
 |Сгенерировать SSH ключ<br>   |1. ssh-keygen <br> 2. cat ~ *ввести путь* |   |
-|Сгенерировать SSH ключ шифрование ed25519  |1. mkdir -p /c/tmp <br> 2. ssh-keygen -t ed25519 -C "*your_email@example.com*" <br> 3. ввести адрес папки /c/tmp/id_ed25519 <br> 4/ cat /c/tmp/id_ed25519.pub
+|Сгенерировать SSH ключ шифрование ed25519  |1. mkdir -p /c/tmp <br> 2. ssh-keygen -t ed25519 -C "*your_email@example.com*" <br> 3. ввести адрес папки /c/tmp/id_ed25519 <br> 4. cat /c/tmp/id_ed25519.pub
 
 | Если папка пользователя названа в кириллице  |
 |Вывести к    |cat ~   |   |
