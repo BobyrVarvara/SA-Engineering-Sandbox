@@ -19,7 +19,7 @@
 </details>
 
 <details>
-<summary><b> Вставить картинку </b></summary>
+ <summary><b> Вставить картинку </b></summary>
 
  ```html
 - ![описание картинки](ссылка):
@@ -29,8 +29,8 @@
     </a>
     <br>
   </p>
-```html
-</details>
+```
+
 </details>
 
 <details>
