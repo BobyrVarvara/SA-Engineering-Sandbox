@@ -19,7 +19,7 @@
 |Установить правильное окончание строк| git config --global core.autocrlf true  <br>git config --global core.safecrlf warn <br>git config --global core.quotepath off|   |
 |Установить имя основной ветки по умолчанию|git config --global init.defaultBranch main  |   |
 |Узнать подробную подсказку по всем доступным командам|git help -g  |   |
-|Узнать подсказку по конкретной команде|git help *команда*  |   |
+|Узнать подсказку по конкретной команде|git help *команда*  |Например *git help **config*** , открыть в браузере, для выхода **q**   |
 |   |  |   |
 |   |  |   |
 |   |  |   |
