@@ -12,10 +12,15 @@
 
 </details>
 
-## Вставить ссылку
+<details>
+<summary><b> Вставить ссылку </b></summary>
+ 
 [текст ссылки](ссылка)
+</details>
 
-## Вставить картинку
+<details>
+<summary><b> Вставить картинку </b></summary>
+ 
 - ![описание картинки](ссылка):
 -   <p align="left">    
     <a href="ссылка" target="_blank">
@@ -23,9 +28,11 @@
     </a>
     <br>
   </p>
+</details>
 
-
-## Списки
+<details>
+<summary><b> Списки </b></summary>
+ 
 Нумерованный список
 1. а
 2. б
@@ -43,22 +50,39 @@
     * е
 - б
 - в
+</details>
 
-## Сворачивание в подкат
+<details>
+<summary><b> Сворачивание в подкат </b></summary>
+ 
 <details>
 <summary><b> Заголовок </b></summary>
     
 *текст*
-
+</details>
 </details>
 
-## Сдвиг текста и сворачивание деталей
+<details>
+<summary><b> Сдвиг текста </b></summary>
+
+<blockquote>
+*текст*
+</blockquote>
+</details>
+
+<details>
+<summary><b> Сдвиг текста и сворачивание деталей </b></summary>
 
 <blockquote>
 <details>
 <summary><b> Заголовок </b></summary>
 
 *текст*
-
 </details>
 </blockquote>
+</details>
+
+
+
+
+
