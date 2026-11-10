@@ -25,7 +25,7 @@
 <summary><b> Вставить картинку </b></summary>
 
 ```html
-![описание картинки](ссылка):
+![описание картинки]( ссылка )
 
 или
 
@@ -68,25 +68,30 @@
 
 <details>
 <summary><b> Сворачивание в подкат </b></summary>
- 
+
+```html
 <details>
 <summary><b> Заголовок </b></summary>
     
 *текст*
 </details>
+```
 </details>
 
 <details>
 <summary><b> Сдвиг текста </b></summary>
 
+```html
 <blockquote>
 *текст*
 </blockquote>
+```
 </details>
 
 <details>
 <summary><b> Сдвиг текста и сворачивание деталей </b></summary>
 
+```html
 <blockquote>
 <details>
 <summary><b> Заголовок </b></summary>
@@ -94,6 +99,7 @@
 *текст*
 </details>
 </blockquote>
+```
 </details>
 
 
