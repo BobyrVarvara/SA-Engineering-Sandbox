@@ -20,7 +20,8 @@
 
 <details>
 <summary><b> Вставить картинку </b></summary>
- 
+
+ ```html
 - ![описание картинки](ссылка):
 -   <p align="left">    
     <a href="ссылка" target="_blank">
@@ -28,6 +29,7 @@
     </a>
     <br>
   </p>
+```html
 </details>
 
 <details>
