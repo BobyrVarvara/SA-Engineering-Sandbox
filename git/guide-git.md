@@ -13,8 +13,8 @@
 | :--- | :--- | :--- |
 |Запустить командную строку (терминал) | git bash| В поле поиска Windows |
 |Проверить версию git   | git --version |   |
-|Настроить имя, которое будет отображаться в подписи ко всем изменениям в проекте | git config --global user.name "" |   |
-|Настроить email, которое будет отображаться в подписи ко всем изменениям в проекте| git config --global user.email "" |   |
+|Настроить имя для подписи ко всем изменениям в проекте | git config --global user.name "" |   |
+|Настроить email для подписи ко всем изменениям в проекте| git config --global user.email "" |   |
 |Проверить, что все настройки применились  | git config --global --list  |   |
 |Установить правильное окончание строк   | git config --global core.autocrlf true  <br>git config --global core.safecrlf warn |   |
 |   |  |   |
