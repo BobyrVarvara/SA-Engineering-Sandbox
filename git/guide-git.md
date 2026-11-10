@@ -16,12 +16,14 @@
 |Настроить имя для подписи ко всем изменениям в проекте| git config --global user.name "*Имя*" |   |
 |Настроить email для подписи ко всем изменениям в проекте| git config --global user.email "*email@google.com*" |   |
 |Проверить, что все настройки применились| git config --global --list  |   |
-|Установить правильное окончание строк| git config --global core.autocrlf true  <br>git config --global core.safecrlf warn <br>git config --global core.quotepath off|   |
+|Установить правильное окончание строк| 1. git config --global core.autocrlf true  <br> 2. git config --global core.safecrlf warn <br> 3. git config --global core.quotepath off|   |
 |Установить имя основной ветки по умолчанию|git config --global init.defaultBranch main  |   |
 |Узнать подробную подсказку по всем доступным командам|git help -g  |   |
 |Узнать подсказку по конкретной команде|git help *команда*  |Например *git help **config*** , открыть в браузере, для выхода **q**   |
-|Сгенерировать SSH ключ<br>   |ssh-keygen <br> cat ~ *ввести путь* |   |
-|Сгенерировать SSH ключ   |ssh-keygen -t ed25519 -C "*your_email@example.com*" |   |
+|Сгенерировать SSH ключ<br>   |1. ssh-keygen <br> 2. cat ~ *ввести путь* |   |
+|Сгенерировать SSH ключ шифрование ed25519  |1. mkdir -p /c/tmp <br> 2. ssh-keygen -t ed25519 -C "*your_email@example.com*" <br> 3. ввести адрес папки /c/tmp/id_ed25519 <br> 4/ cat /c/tmp/id_ed25519.pub
+
+| Если папка пользователя названа в кириллице  |
 |Вывести к    |cat ~   |   |
 |   |  |   |
 |   |  |   |
