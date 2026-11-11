@@ -1,5 +1,6 @@
 # Шпаргалка по git
 
+[Git. краткое руководство по терминалу](https://github.com/netology-code/guides/blob/master/git-terminal/git-terminal.md)
 ## Порядок действий:
 1. Установить Visual Studio Code
 2. В Visual Studio Code установить плагин All in one
@@ -26,7 +27,7 @@
 |Проверить папку, не привязан ли репозиторий| git remote -v  |   |
 |Создать связь между локальным и удалёнными репозиториями  |git remote add origin *ссылка на папку удалённого репозитория*  |  |
 |Удалить связь между локальным и удалёнными репозиториями |git remote remove origin  |   |
-|   |  |   |
+|Отправить в удаленный репозиторий   |git push -u origin main  |   |
 |   |  |   |
 |   |  |   |
 |   |  |   |
