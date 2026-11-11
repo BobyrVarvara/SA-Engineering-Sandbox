@@ -10,12 +10,12 @@
 
 | Направление | Инструменты и конструкции | Файл с реализацией |
 | :--- | :--- | :--- |
-| **Проектирование БД (DDL)** | `CREATE SCHEMA`, `PRIMARY KEY` (простые и составные), `FOREIGN KEY`, `UNIQUE`, `CHECK`, `DEFAULT`, `SERIAL` | [schema_languages.sql](./01_ddl_schema_design/schema_languages.sql) |
-| **Управление данными (DML)** | `INSERT ... SELECT`, `UPDATE`, `DELETE`, разворачивание массивов `unnest()` | [crud_and_constraints.sql](./01_ddl_schema_design/crud_and_constraints.sql) |
-| **Объединения и агрегация** | `LEFT JOIN`, `CROSS JOIN`, `GROUP BY`, `HAVING`, `CASE WHEN`, `COUNT`, `SUM`, `AVG` | [joins_and_aggregations.sql](./02_analytical_queries/joins_and_aggregations.sql) |
-| **Оконные функции** | `ROW_NUMBER()`, `DENSE_RANK()`, `LAG()`, `LEAD()`, `FIRST_VALUE()`, `LAST_VALUE()`, нарастающий итог `SUM() OVER` | [window_functions.sql](./02_analytical_queries/window_functions.sql) |
-| **CTE и массивы PostgreSQL** | `WITH (CTE)`, подзапросы, поиск по массивам (`@>`, `ANY`, `&&`) | [arrays_and_cte.sql](./02_analytical_queries/arrays_and_cte.sql) |
-| **Оптимизация и представления** | `MATERIALIZED VIEW`, `REFRESH MATERIALIZED VIEW`, `EXPLAIN ANALYZE` | [materialized_views.sql](./03_performance_and_views/materialized_views.sql) |
+| **Проектирование БД (DDL)** | `CREATE SCHEMA`, `PRIMARY KEY` (простые и составные), `FOREIGN KEY`, `UNIQUE`, `CHECK`, `DEFAULT`, `SERIAL` | [schema_languages.sql](./_ddl-schema-design/schema-languages.sql) |
+| **Управление данными (DML)** | `INSERT ... SELECT`, `UPDATE`, `DELETE`, разворачивание массивов `unnest()` | [crud_and_constraints.sql](.ddl-schema-design/crud-and-constraints.sql) |
+| **Объединения и агрегация** | `LEFT JOIN`, `CROSS JOIN`, `GROUP BY`, `HAVING`, `CASE WHEN`, `COUNT`, `SUM`, `AVG` | [joins_and_aggregations.sql](./analytical-queries/joins-and-aggregations.sql) |
+| **Оконные функции** | `ROW_NUMBER()`, `DENSE_RANK()`, `LAG()`, `LEAD()`, `FIRST_VALUE()`, `LAST_VALUE()`, нарастающий итог `SUM() OVER` | [window_functions.sql](./analytical-queries/window-functions.sql) |
+| **CTE и массивы PostgreSQL** | `WITH (CTE)`, подзапросы, поиск по массивам (`@>`, `ANY`, `&&`) | [arrays_and_cte.sql](./analytical-queries/arrays-and-cte.sql) |
+| **Оптимизация и представления** | `MATERIALIZED VIEW`, `REFRESH MATERIALIZED VIEW`, `EXPLAIN ANALYZE` | [materialized_views.sql](./performance-and-views/materialized-views.sql) |
 
 ---
 
