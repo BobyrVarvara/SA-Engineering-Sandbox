@@ -22,8 +22,8 @@
 **Решение:** <br>
 
   <p align="left">    
-    <a href="https://github.com/BobyrVarvara/Guide/blob/0294494ac7d6bb78812f92f3631acada5e18caeb/img/activity-diagram.png">
-      <img src="https://github.com/BobyrVarvara/Guide/blob/0294494ac7d6bb78812f92f3631acada5e18caeb/img/activity-diagram.png" alt=" Диаграмма активности для поддержки топливных карт)" width="90%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/10d8d1b24589097e7e0b20b2e18d0a53fb842dec/diagrams/img/activity-diagram.png">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/10d8d1b24589097e7e0b20b2e18d0a53fb842dec/diagrams/img/activity-diagram.png" alt=" Диаграмма активности для поддержки топливных карт" width="90%">
     </a>
     <br>
   </p>
