@@ -59,6 +59,13 @@ UC_Pay --> payment_sys
 @enduml
 ```
 
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-usecase-template.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-usecase-template.png"  width="80%">
+    </a>
+    <br>
+  </p>
+  
 </details>
 
 ### Шаблон: Диаграмма активности (Activity Diagram) 
@@ -109,7 +116,13 @@ stop
 @enduml
   
 ```
-
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-activity-template.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-activity-template.png"  width="80%">
+    </a>
+    <br>
+  </p>
+  
 </details>
 
 ### Шаблон: Диаграмма последовательности (Sequence Diagram) 
@@ -194,5 +207,12 @@ deactivate user
 @enduml
 ```
 
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-sequence-template.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-sequence-template.png"  width="95%">
+    </a>
+    <br>
+  </p>
+  
 </details>
 
