@@ -60,8 +60,8 @@ UC_Pay --> payment_sys
 ```
 
   <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-usecase-template.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-usecase-template.png"  width="80%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/25d1d35b932acd87ab570c2bc6c3454cbb29771c/diagrams/img/puml-usecase-template.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/25d1d35b932acd87ab570c2bc6c3454cbb29771c/diagrams/img/puml-usecase-template.png"  width="80%">
     </a>
     <br>
   </p>
