@@ -61,50 +61,86 @@ UC_Pay --> payment_sys
 </details>
 
 
-### Шаблон: Диаграмма активности (Activity Diagram) 
+### Шаблон: Диаграмма последовательности (Sequence Diagram) 
 
 <details>
 <summary><b>plantuml</b></summary>
 
 ```plantuml
 @startuml
-title "Шаблон: Диаграмма активности (Activity Diagram)"
+title "Название бизнес-процесса"
+autonumber 1.1
 
-' Начало процесса
-start
+' === УЧАСТНИКИ (Трехзвенная архитектура) ===
+actor "Пользователь" as user
 
-:Шаг 1: Получение входящих данных;
+box "Internet" #LightBlue
+  participant "User Interface" as ui
+end box
 
-' Ветвление (выбор / развилка)
-if (Условие проверки?) then (да / true)
-  :Шаг 2а: Обработка успешного сценария;
-  
-  ' Подпроцесс (действие со значком вилки/трезубца или вызов другого процесса)
-  :Подпроцесс: Валидация данных; <<procedure>>
-else (нет / false)
-  :Шаг 2б: Обработка исключения;
-  :Отправка уведомления об ошибке;
-  ' Окончание отдельного потока (круг с крестом)
-  end
-endif
+box "Authorization Server" #LightYellow
+  participant "authorization-api" as auth
+end box
 
-' Распараллеливание процесса (fork / join)
-fork
-  :Параллельная ветка 1: Запись в БД;
-fork again
-  :Параллельная ветка 2: Отправка события в брокер;
-end fork
+box "Server" #LightGreen
+  participant "service-1-api" as api1
+  participant "service-2-api" as api2
+end box
 
-' Цикл (повторение действий)
-repeat
-  :Проверка статуса выполнения;
-repeat while (Статус не финальный?) is (да)
--> нет;
+box "Databases" #LightGray
+  database "service_1_db" as db1
+  database "service_2_db" as db2
+end box
 
-:Финальный шаг: Формирование ответа;
+' === ОСНОВНОЙ СЦЕНАРИЙ ===
+user -> ui : Инициация действия
+activate user
+activate ui
 
-' Окончание всего процесса (мишень)
-stop
+ui -> api1 : REST-запрос (GET/POST/PUT/DELETE)
+activate api1
+
+api1 -> db1 : SQL-запрос (SELECT/INSERT/UPDATE)
+activate db1
+db1 --> api1 : Результат запроса
+deactivate db1
+
+' --- Шпаргалка по фреймам (раскомментируйте нужное) ---
+
+' 1. Ветвление (if / else)
+alt Успешный сценарий
+  api1 --> ui : 200 OK (JSON с данными)
+  ui --> user : Отображение результата
+else Ошибка валидации / бизнеса
+  api1 --> ui : 400 Bad Request / 404 Not Found
+  ui --> user : Сообщение об ошибке
+end alt
+
+' 2. Опциональное действие (if)
+' opt Условие выполнения
+'   api1 -> api2 : Внутренний вызов
+'   activate api2
+'   api2 --> api1 : Ответ
+'   deactivate api2
+' end opt
+
+' 3. Параллельные запросы
+' par
+'   api1 -> api2 : Запрос 1
+' else
+'   api1 -> auth : Запрос 2
+' end par
+
+' 4. Цикл
+' loop Условие повторения (например, каждые 5 минут)
+'   api1 -> api2 : Запрос статуса
+' end loop
+
+deactivate api1
+deactivate ui
+deactivate user
 
 @enduml
+```
 </details>
+
