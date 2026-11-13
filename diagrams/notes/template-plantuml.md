@@ -1,4 +1,6 @@
 ### Шаблон: Диаграмма вариантов использования 
+
+<details>
 <summary><b>plantuml</b></summary>
 
 ```plantuml
