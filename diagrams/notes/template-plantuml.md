@@ -61,7 +61,7 @@ UC_Pay --> payment_sys
 
 </details>
 
-### Шаблон: Диаграмма последовательности (Sequence Diagram) 
+### Шаблон: Диаграмма активности (Activity Diagram) 
 
 <details>
 <summary><b>plantuml</b></summary>
