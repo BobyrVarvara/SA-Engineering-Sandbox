@@ -46,17 +46,18 @@ rectangle "Информационная система (Интернет-маг�
 actor "Платежный шлюз" as payment_sys <<System>>
 
 ' Ассоциации (связи акторов с прецедентами)
-guest --> UC_Catalog
-guest --> UC_Reg
+guest -- UC_Catalog
+guest -- UC_Reg
 
-user --> UC_Order
+user -- UC_Order
 
-admin --> UC_Manage
-admin --> UC_Auth
+admin -- UC_Manage
+admin -- UC_Auth
 
 UC_Pay --> payment_sys
 
 @enduml
+
 ```
 
   <p align="left">    
