@@ -1,4 +1,5 @@
 ### Шаблон: Диаграмма вариантов использования 
+<summary><b></b></summary>
 ```plantuml
 @startuml
 title "Шаблон: Диаграмма вариантов использования (Use Case Diagram)"
@@ -54,3 +55,6 @@ UC_Pay --> payment_sys
 
 @enduml
 ```
+</details>
+
+
