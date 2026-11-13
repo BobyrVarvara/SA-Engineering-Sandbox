@@ -1,5 +1,6 @@
 ### Шаблон: Диаграмма вариантов использования 
-<summary><b></b></summary>
+<summary><b>plantuml</b></summary>
+
 ```plantuml
 @startuml
 title "Шаблон: Диаграмма вариантов использования (Use Case Diagram)"
