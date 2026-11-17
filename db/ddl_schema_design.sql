@@ -8,7 +8,7 @@ SET search_path TO geo_ethno_schema;
 
 -- 1. Справочник языков
 CREATE TABLE language (
-    language_id   SMALLSERIAL PRIMARY KEY,
+    language_id   SERIAL2 PRIMARY KEY,
     language_name VARCHAR(50) NOT NULL UNIQUE,
     created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_user  VARCHAR(64) NOT NULL DEFAULT CURRENT_USER,
@@ -26,7 +26,7 @@ VALUES
 
 -- 2. Справочник народностей
 CREATE TABLE nationality (
-    nationality_id   SMALLSERIAL PRIMARY KEY,
+    nationality_id   SERIAL2 PRIMARY KEY,
     nationality_name VARCHAR(100) NOT NULL UNIQUE,
     created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_user     VARCHAR(64) NOT NULL DEFAULT CURRENT_USER,
@@ -44,7 +44,7 @@ VALUES
 
 -- 3. Справочник стран
 CREATE TABLE country (
-    country_id   SMALLSERIAL PRIMARY KEY,
+    country_id   SERIAL2 PRIMARY KEY,
     country_name VARCHAR(100) NOT NULL UNIQUE,
     created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_user VARCHAR(64) NOT NULL DEFAULT CURRENT_USER,
@@ -62,8 +62,8 @@ VALUES
 
 -- 4. Таблица-связка: Язык <-> Народность (M:N)
 CREATE TABLE language_nationality (
-    language_id    INT REFERENCES language(language_id) ON DELETE RESTRICT,
-    nationality_id INT REFERENCES nationality(nationality_id) ON DELETE RESTRICT,
+    language_id    INT REFERENCES language(language_id),
+    nationality_id INT REFERENCES nationality(nationality_id),
     created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_user   VARCHAR(64) NOT NULL DEFAULT CURRENT_USER,
     deleted        BOOLEAN NOT NULL DEFAULT FALSE,
@@ -76,8 +76,8 @@ VALUES
 
 -- 5. Таблица-связка: Народность <-> Страна (M:N)
 CREATE TABLE nationality_country (
-    nationality_id INT REFERENCES nationality(nationality_id) ON DELETE RESTRICT,
-    country_id     INT REFERENCES country(country_id) ON DELETE RESTRICT,
+    nationality_id INT REFERENCES nationality(nationality_id),
+    country_id     INT REFERENCES country(country_id),
     created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_user   VARCHAR(64) NOT NULL DEFAULT CURRENT_USER,
     deleted        BOOLEAN NOT NULL DEFAULT FALSE,
