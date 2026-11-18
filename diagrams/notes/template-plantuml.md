@@ -169,16 +169,15 @@ stop
   - end alt
     
   > Напр.,
-  > alt #LightBlue Авторизация успешна <br>
-  > auth-->ui: данные прошли проверку <br>
-  > ui --> user: авторизация пройдена <br>
-
-  > else #LightPink Авторизация неуспешна  <br>
-  > auth-->ui: данные не прошли проверку <br>
-  > deactivate auth <br>
-  > ui --> user: авторизация не пройдена <br>
-  > deactivate ui  <br>
-  > deactivate user <br>
+  > alt #LightBlue Авторизация успешна
+  > auth-->ui: данные прошли проверку
+  > ui --> user: авторизация пройдена
+  > else #LightPink Авторизация неуспешна
+  > auth-->ui: данные не прошли проверку
+  > deactivate auth
+  > ui --> user: авторизация не пройдена
+  > deactivate ui
+  > deactivate user
   > end alt
 * Фрейм параллельные запросы (par)
   > когда 2а запроса идут параллельно 
@@ -186,42 +185,56 @@ stop
   - ...
   - end par
     
-  > Напр.,<br>
-  > pa r<br>
-  > activate ctl <br>
-  > ctl -> ctldb: select запрос на поиск товара <br>
-  > activate ctldb <br>
-  > ctl -> ctldb: select запрос на поиск другого товара <br>
+  > Напр.?
+  > par
+  > activate ctl
+  > ctl -> ctldb: select запрос на поиск товара
+  > activate ctldb
+  > ctl -> ctldb: select запрос на поиск другого товара
   > end par
 * Фрейм опциональный (opt)
   > выполняется опционально при выполнении условия (указывать условие)
   - opt ...
   - ...
   - end opt
-  > Напр.,<br>
-  > opt x=5 <br>
-  > user -> ui: оформение заказа <br>
-  > activate user <br>
-  > activate ui <br>
-  > end opt <br>
+  > Напр.,
+  > opt x=5
+  > user -> ui: оформение заказа
+  > activate user
+  > activate ui
+  > end opt 
 * Фрейм цикл (loop) повторение какого-либо запроса согласно требованиям (например, ежедневно в 15:00 мск)
   - loop ...
   - ...
   - end loop
-  > Напр.,<br>
+  > Напр.,
   > loop каждый день в 15.00
   > ord -> orddb: insert запрос на создание объекта
   > activate orddb
   > end loop
-* Автонумерация
+* Автонумерация 
+  - autonumber 1
+  - или
+  - autonumber 1.1
+  
 
 Стандартно трехзвенная архитектура:
 * UI
 * Сервер
 * БД
-</details>
-  
 
+  
+Алгоритм:
+1. Задать начало и окончание процесса
+2. Завести участников и алиасы
+3. Создать контур (необязательно), можно назначить цвета
+4. Внести направление запросов и ответов
+5. Внести линии активности
+6. Описать как удачный сценарий так и альтернативный
+7. Задать автонумерацию (если на каждый блок, то 1.1., 2.1 и т.д.)
+8. 
+
+</details>
 
 <details>
 <summary><b>plantuml</b></summary>
