@@ -77,12 +77,12 @@ BEGIN;
     -- Фиксация промежуточного состояния транзакции
     SAVEPOINT s1;
 
-    -- Удаление добавленной записи
+    -- Удаление добавленной записи (ориентируемся на значение id)
     DELETE FROM hr.projects 
-    WHERE project_id = (SELECT MAX(project_id) FROM hr.projects);
+    WHERE project_id = 129;
 
     -- Откат к точке сохранения s1 (восстановление удаленной записи без отмены INSERT)
-    ROLLBACK TO SAVEPOINT s1;
+    ROLLBACK TO s1;
 
     -- Проверка состояния данных перед финальной фиксацией
     SELECT * 
@@ -90,26 +90,58 @@ BEGIN;
     ORDER BY p.project_id DESC 
     LIMIT 3;
 
+    --откат к точке сохранения выполнен успешно, по результатам выборки видно, что dbeaver не откатился к точке сохранения, а отменил всю транзакцию целиком 
+
 COMMIT;
 
 
 -- ============================================================================
--- БЛОК 4. Валидация ссылочной целостности через триггеры (PL/pgSQL)
+-- БЛОК 4. Пользовательские функции (PL/pgSQL Functions)
+-- Задача: подсчет количества опубликованных вакансий по названию должности 
+--         за заданный временной интервал
+-- Инструменты: CREATE OR REPLACE FUNCTION, RETURNS BIGINT, приведение дат
+-- ============================================================================
+
+CREATE OR REPLACE FUNCTION hr.get_vacancy_count(
+    p_start_date DATE, 
+    p_end_date DATE, 
+    p_title TEXT
+) 
+RETURNS BIGINT AS $$
+BEGIN 
+    RETURN (
+        SELECT COUNT(vac_id)
+        FROM hr.vacancy
+        WHERE create_date::DATE BETWEEN p_start_date AND p_end_date 
+          AND vac_title = p_title
+    );
+END;
+$$ LANGUAGE plpgsql;
+
+-- Пример вызова функции:
+SELECT hr.get_vacancy_count('2020-01-01', '2025-12-31', 'Стажер') AS vacancies_found;
+
+
+-- ============================================================================
+-- БЛОК 5. Валидация ссылочной целостности через триггеры (BEFORE INSERT/UPDATE)
 -- Задача: блокировать добавление или изменение должности в hr.position, если 
 --         указанный грейд (grade) отсутствует в справочнике hr.grade_salary
 -- Инструменты: CREATE FUNCTION, RETURNS TRIGGER, RAISE EXCEPTION, CREATE TRIGGER
 -- ============================================================================
 
 -- 1. Создание триггерной функции проверки грейда
+-- Примечание: при отсутствии ограничения NOT NULL на колонке grade 
+-- значение NULL считается допустимым (грейд не назначен), как в стандартном FOREIGN KEY
 CREATE OR REPLACE FUNCTION hr.validate_position_grade() 
 RETURNS TRIGGER AS $$
 BEGIN 
-    IF NEW.grade IS NULL OR NEW.grade NOT IN (SELECT grade FROM hr.grade_salary) THEN
+    IF NEW.grade IS NOT NULL AND NEW.grade NOT IN (SELECT grade FROM hr.grade_salary WHERE grade IS NOT NULL) THEN
         RAISE EXCEPTION 'Ошибка целостности: значение grade (%) отсутствует в справочнике hr.grade_salary', NEW.grade;
     END IF;
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
+
 
 -- 2. Привязка триггера к таблице должностей (срабатывает до INSERT и UPDATE)
 DROP TRIGGER IF EXISTS trg_check_position_grade ON hr."position";
@@ -119,44 +151,110 @@ BEFORE INSERT OR UPDATE ON hr."position"
 FOR EACH ROW 
 EXECUTE FUNCTION hr.validate_position_grade();
 
-
--- ============================================================================
--- БЛОК 5. Тестирование триггера на граничных и валидных значениях
--- ============================================================================
-
--- Просмотр допустимых значений грейдов в справочнике
-SELECT * FROM hr.grade_salary;
-
--- Тест 1 (Негативный): попытка вставки несуществующего грейда (0) и NULL
--- Ожидаемый результат: SQL Error [P0001], транзакция прерывается, запись не добавляется
-/*
-INSERT INTO hr."position" (pos_id, pos_title, pos_category, unit_id, grade, address_id, manager_pos_id)
-VALUES ((SELECT MAX(pos_id) + 1 FROM hr."position"), 'QA-инженер', 'Производственный', 111, 0, 11, 1111);
-
-INSERT INTO hr."position" (pos_id, pos_title, pos_category, unit_id, grade, address_id, manager_pos_id)
-VALUES ((SELECT MAX(pos_id) + 1 FROM hr."position"), 'QA-инженер', 'Производственный', 111, NULL, 11, 1111);
-*/
-
--- Тест 2 (Позитивный): вставка должности с валидным грейдом из справочника (grade = 5)
+-- Тестирование валидации:
+-- Позитивный сценарий (грейд существует в справочнике):
 INSERT INTO hr."position" (pos_id, pos_title, pos_category, unit_id, grade, address_id, manager_pos_id)
 VALUES ((SELECT MAX(pos_id) + 1 FROM hr."position"), 'QA-инженер', 'Производственный', 111, 5, 11, 1111);
 
--- Тест 3 (Позитивный): обновление грейда существующей должности на валидное значение
-UPDATE hr."position"
-SET grade = 5
-WHERE pos_id = 4619;
+-- Негативный сценарий (вызовет SQL Error [P0001] и прервет вставку):
+/*
+INSERT INTO hr."position" (pos_id, pos_title, pos_category, unit_id, grade, address_id, manager_pos_id)
+VALUES ((SELECT MAX(pos_id) + 1 FROM hr."position"), 'QA-инженер', 'Производственный', 111, 0, 11, 1111);
+*/
+
+
+-- ============================================================================
+-- БЛОК 6. Аудит изменений окладов через триггер (AFTER INSERT OR UPDATE)
+-- Задача: автоматическое ведение исторической таблицы employee_salary_history 
+--         с расчетом дельты при назначении или пересмотре оклада сотрудника
+-- Инструменты: TG_OP, COALESCE, OFFSET 1, AFTER INSERT OR UPDATE TRIGGER
+-- ============================================================================
+
+-- 1. Создание таблицы аудита изменений
+CREATE TABLE IF NOT EXISTS hr.employee_salary_history (
+    emp_id      INT4 NOT NULL,
+    salary_old  NUMERIC(12,2),
+    salary_new  NUMERIC(12,2),
+    difference  NUMERIC(12,2),
+    last_update TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Создание триггерной функции логирования
+CREATE OR REPLACE FUNCTION hr.log_employee_salary_change() 
+RETURNS TRIGGER AS $$
+DECLARE 
+    -- Поиск предыдущего оклада сотрудника (предпоследняя запись по дате вступления в силу)
+    v_old_salary NUMERIC(12,2) = (
+        SELECT salary 
+        FROM hr.employee_salary 
+        WHERE emp_id = NEW.emp_id 
+        ORDER BY effective_from DESC, order_id DESC 
+        LIMIT 1 OFFSET 1
+    );
+BEGIN 
+    IF TG_OP = 'INSERT' THEN
+        INSERT INTO hr.employee_salary_history (emp_id, salary_old, salary_new, difference)
+        VALUES (
+            NEW.emp_id, 
+            COALESCE(v_old_salary, 0), 
+            NEW.salary, 
+            NEW.salary - COALESCE(v_old_salary, 0)
+        );
+    ELSIF TG_OP = 'UPDATE' AND NEW.salary <> OLD.salary THEN
+        INSERT INTO hr.employee_salary_history (emp_id, salary_old, salary_new, difference)
+        VALUES (
+            NEW.emp_id, 
+            OLD.salary, 
+            NEW.salary, 
+            NEW.salary - OLD.salary
+        );
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 3. Привязка триггера к таблице окладов
+DROP TRIGGER IF EXISTS trg_audit_employee_salary ON hr.employee_salary;
+
+CREATE TRIGGER trg_audit_employee_salary
+AFTER INSERT OR UPDATE ON hr.employee_salary
+FOR EACH ROW 
+EXECUTE FUNCTION hr.log_employee_salary_change();
+
+
+-- ============================================================================
+-- БЛОК 7. Хранимые процедуры (PL/pgSQL Procedures)
+-- Задача: инкапсуляция операции добавления нового приказа об окладе сотрудника
+-- Инструменты: CREATE OR REPLACE PROCEDURE, CALL
+-- ============================================================================
+
+CREATE OR REPLACE PROCEDURE hr.add_employee_salary(
+    p_order_id       INT4, 
+    p_emp_id         INT4, 
+    p_salary         NUMERIC, 
+    p_effective_from DATE
+) AS $$
+BEGIN
+    INSERT INTO hr.employee_salary (order_id, emp_id, salary, effective_from)
+    VALUES (p_order_id, p_emp_id, p_salary, p_effective_from);
+END;
+$$ LANGUAGE plpgsql;
+
+-- Пример вызова процедуры (автоматически активирует триггер из Блока 6):
+-- CALL hr.add_employee_salary(99999, 101, 120000.00, CURRENT_DATE);
 
 
 -- ============================================================================
 -- ВЫВОДЫ И ОСОБЕННОСТИ РЕАЛИЗАЦИИ:
--- 1. Триггеры BEFORE INSERT OR UPDATE: позволяют перехватывать невалидные данные 
---    до их физического попадания в таблицу и возвращать приложению понятную 
---    бизнес-ошибку через RAISE EXCEPTION (код состояния P0001).
--- 2. Работа SAVEPOINT в GUI-клиентах (DBeaver): при выполнении скрипта в режиме 
---    Auto-Commit клиент оборачивает каждый запрос в отдельную транзакцию, из-за 
---    чего SAVEPOINT сбрасывается. Для корректного отката к точке сохранения 
---    необходимо переводить сессию в режим Manual Commit или запускать блок целиком.
--- 3. Безопасность ролей: использование кавычек ("MyUser") сохраняет регистр 
---    идентификатора в PostgreSQL, а параметр VALID UNTIL автоматически 
---    ограничивает срок жизни временных учетных записей.
+-- 1. Разделение BEFORE и AFTER триггеров: триггеры BEFORE оптимальны для 
+--    валидации данных до их записи на диск (экономия ресурсов при откате), 
+--    а AFTER — для сквозного аудита и записи в смежные исторические таблицы.
+-- 2. Контекст выполнения триггера (TG_OP): единая триггерная функция способна 
+--    обрабатывать как первичную вставку (с подстановкой 0 через COALESCE), 
+--    так и обновление оклада (сравнение OLD.salary и NEW.salary).
+-- 3. Работа SAVEPOINT в GUI-клиентах (DBeaver): в режиме Auto-Commit каждый 
+--    запрос выполняется в отдельной транзакции, поэтому для работы точек 
+--    сохранения сессию необходимо переводить в режим Manual Commit.
+-- 4. Безопасность ролей: кавычки ("MyUser") сохраняют регистр идентификатора 
+--    в PostgreSQL, а параметр VALID UNTIL ограничивает срок жизни учетной записи.
 -- ============================================================================
