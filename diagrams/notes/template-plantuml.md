@@ -168,50 +168,50 @@ stop
   - ...
   - end alt
     
-  > Напр.,
-  > alt #LightBlue Авторизация успешна
-  > auth-->ui: данные прошли проверку
-  > ui --> user: авторизация пройдена
-  > else #LightPink Авторизация неуспешна
-  > auth-->ui: данные не прошли проверку
-  > deactivate auth
-  > ui --> user: авторизация не пройдена
-  > deactivate ui
-  > deactivate user
-  > end alt
+  > Напр., <br>
+  > alt #LightBlue Авторизация успешна <br>
+  > auth-->ui: данные прошли проверку <br>
+  > ui --> user: авторизация пройдена <br>
+  > else #LightPink Авторизация неуспешна <br>
+  > auth-->ui: данные не прошли проверку <br>
+  > deactivate auth <br>
+  > ui --> user: авторизация не пройдена <br>
+  > deactivate ui <br>
+  > deactivate user <br>
+  > end alt <br>
 * Фрейм параллельные запросы (par)
   > когда 2а запроса идут параллельно 
   - par
   - ...
   - end par
     
-  > Напр.?
-  > par
-  > activate ctl
-  > ctl -> ctldb: select запрос на поиск товара
-  > activate ctldb
-  > ctl -> ctldb: select запрос на поиск другого товара
-  > end par
+  > Напр.? <br>
+  > par <br>
+  > activate ctl <br>
+  > ctl -> ctldb: select запрос на поиск товара <br>
+  > activate ctldb <br>
+  > ctl -> ctldb: select запрос на поиск другого товара <br>
+  > end par <br>
 * Фрейм опциональный (opt)
   > выполняется опционально при выполнении условия (указывать условие)
   - opt ...
   - ...
   - end opt
-  > Напр.,
-  > opt x=5
-  > user -> ui: оформение заказа
-  > activate user
-  > activate ui
-  > end opt 
+  > Напр., <br>
+  > opt x=5 <br>
+  > user -> ui: оформение заказа <br>
+  > activate user <br>
+  > activate ui <br>
+  > end opt  <br>
 * Фрейм цикл (loop) повторение какого-либо запроса согласно требованиям (например, ежедневно в 15:00 мск)
   - loop ...
   - ...
   - end loop
-  > Напр.,
-  > loop каждый день в 15.00
-  > ord -> orddb: insert запрос на создание объекта
-  > activate orddb
-  > end loop
+  > Напр., <br>
+  > loop каждый день в 15.00 <br>
+  > ord -> orddb: insert запрос на создание объекта <br>
+  > activate orddb <br>
+  > end loop <br>
 * Автонумерация 
   - autonumber 1
   - или
