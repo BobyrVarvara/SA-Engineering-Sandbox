@@ -65,7 +65,7 @@ FROM
 	(SELECT 
   staff_id , 
   date_trunc('day', payment_date), 
-  sum(amount) AS sum_amount  -- сумма продаж за кажд. день авг 2005 по каждому стафу
+  SUM(amount) AS sum_amount  -- сумма продаж за кажд. день авг 2005 по каждому стафу
 	FROM payment 
 	WHERE date_trunc('month', payment_date) < '01.09.2005' and date_trunc('month', payment_date) > '31.07.2005'
 	GROUP BY date_trunc('day', payment_date), staff_id
