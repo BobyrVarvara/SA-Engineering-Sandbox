@@ -152,9 +152,8 @@ stop
 * UI
 * Сервер
 * БД
-  
-
 </details>
+  
 
 
 <details>
