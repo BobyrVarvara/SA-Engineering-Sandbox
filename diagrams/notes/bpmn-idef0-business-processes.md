@@ -29,7 +29,7 @@
 
   <p align="left">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/hotel-booking-process.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/hotel-booking-process.png " width="100%">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/hotel-booking-process.png " width="150%">
     </a>
     <br>
   </p>
