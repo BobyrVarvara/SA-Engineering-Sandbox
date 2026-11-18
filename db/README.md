@@ -18,7 +18,7 @@
 
 | Файл | Навыки и инструменты | Решаемые задачи |
 | :--- | :--- | :--- |
-| **[01_ddl_schema_design.sql]([./01_ddl_schema_design.sql](https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/6a60b121372d0cdf1943b61b8b858587fd662bd8/db/ddl_schema_design.sql))** | `DDL`, `DML`, `M:N`, `CHECK`, `UNNEST` | Проектирование нормализованной схемы с нуля (3 справочника + 2 таблицы-связки), настройка внешних ключей (`ON DELETE RESTRICT`), пакетная загрузка данных из массивов. |
+| **[01_ddl_schema_design.sql](https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/main/db/ddl_schema_design.sql)** | `DDL`, `DML`, `M:N`, `CHECK`, `UNNEST` | Проектирование нормализованной схемы с нуля (3 справочника + 2 таблицы-связки), настройка внешних ключей (`ON DELETE RESTRICT`), пакетная загрузка данных из массивов. |
 | **[02_joins_aggregations.sql](./02_joins_aggregations.sql)** | `LEFT JOIN`, `CROSS JOIN`, `GROUP BY`, `HAVING` | Построение профилей клиентов, поиск высоконагруженных точек продаж (> 300 клиентов), расчет среднего цикла возврата товара в днях. |
 | **[03_window_functions_cte.sql](./03_window_functions_cte.sql)** | `CTE`, `WITH RECURSIVE`, `ROW_NUMBER`, `LAG/LEAD`, `DENSE_RANK` | Расчет накопительного итога продаж, поиск транзакций по порогу суммы (> 30 млн руб.), **рекурсивный обход дерева подразделений** для подсчета ФОТ. |
 | **[04_postgres_performance.sql](./04_postgres_performance.sql)** | `EXPLAIN ANALYZE`, `MATERIALIZED VIEW`, `ARRAY (@>, &&, ANY)` | Сравнение планов выполнения запросов (`cost` и `actual time`), оценка эффективности CTE против подзапросов, ускорение тяжелых выборок в **230 раз** через материализованные представления. |
