@@ -129,7 +129,7 @@ stop
 ### Шаблон: Диаграмма последовательности (Sequence Diagram) 
 
 <details>
-<summary>Базовый синтаксис PlantUML</summary>
+<summary><b>Базовый синтаксис PlantUML</b></summary>
 
 * Начало и окончание процесса
   - @startuml
