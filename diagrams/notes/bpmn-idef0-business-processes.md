@@ -27,9 +27,23 @@
 ### Основной процесс бронирования в отеле
 ![Процесс бронирования в отеле](./../img/hotel-booking-process.png)
 
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/hotel-booking-process.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/hotel-booking-process.png " width="100%">
+    </a>
+    <br>
+  </p>
+
 ### Детализированный подпроцесс выбора номера
 ![Подпроцесс выбора номера](./../img/hotel-booking-subprocess.png)
 
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/hotel-booking-subprocess.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/hotel-booking-subprocess.png" width="50%">
+    </a>
+    <br>
+  </p>
+  
 ---
 
 ## Кейс 2. Управление жизненным циклом курсовой работы (IDEF0 + BPMN 2.0)
@@ -47,8 +61,29 @@
 ### Контекстная диаграмма IDEF0 (A0)
 ![Контекстная диаграмма IDEF0](./../img/coursework_idef0_a0.png)
 
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/coursework_idef0_a0.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/coursework_idef0_a0.png" width="50%">
+    </a>
+    <br>
+  </p>
+
 ### Основной процесс в нотации BPMN 2.0
 ![Основной процесс написания курсовой работы](./../img/coursework-main-bpmn.png)
 
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/coursework-main-bpmn.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/coursework-main-bpmn.png" width="100%">
+    </a>
+    <br>
+  </p>
+
 ### Детализированный подпроцесс выбора темы и руководителя
 ![Подпроцесс выбора темы и руководителя](./../img/coursework-subprocess-bpmn.png)
+
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/coursework-subprocess-bpmn.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/939eb07072b1325584526b3e4f2230c18d84234b/diagrams/img/coursework-subprocess-bpmn.png" width="50%">
+    </a>
+    <br>
+  </p>
