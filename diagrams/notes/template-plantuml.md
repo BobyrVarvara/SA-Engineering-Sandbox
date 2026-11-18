@@ -188,7 +188,7 @@ stop
   - ...
   - end par
     
-  > Напр.? <br>
+  > Напр., <br>
   > par <br>
   > activate ctl <br>
   > ctl -> ctldb: select запрос на поиск товара <br>
