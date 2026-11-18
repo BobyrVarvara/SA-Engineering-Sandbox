@@ -154,7 +154,7 @@ stop
 * БД
   
 
-
+</details>
 
 
 <details>
