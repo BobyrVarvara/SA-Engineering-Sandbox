@@ -7,6 +7,8 @@
 * **Спецификации и форматы:** OpenAPI 3.0 (YAML), сериализация данных в `JSON` и `XML`.
 * **Надежность и производительность:** пагинация списков (`page_number/page_size` и `limit/offset`), унифицированная обработка HTTP-ошибок (`400`, `401`, `403`, `404`, `500`).
 * **Развитие домена:** расширение базового контракта под программу лояльности (бонусные карты, начисления, списания) и аналитическую отчетность.
+* **Тестирование и верификация API:** Postman (параметризация стендов через переменные окружения, написание автотестов на JavaScript для проверки статус-кодов, времени отклика и пагинации).
+
 
 ---
 
@@ -18,3 +20,6 @@
 | [`src/cinema-iskorka-openapi-v1.yaml`](./src/src/cinema-iskorka-openapi-v1.yaml) | **OpenAPI v1.0 (Базовый контур):** расписание сеансов, бронирование/отмена билетов, постраничная пагинация (`page_number`, `page_size`). |
 | [`src/cinema-iskorka-openapi-v2.yaml`](./src/cinema-iskorka-openapi-v2.yaml) | **OpenAPI v1.1 (Оптимизация и интеграции):** переход на `limit/offset` пагинацию, добавление поддержки `application/xml` и кодов ошибок. |
 | [`src/cinema-iskorka-openapi-v3.yaml`](./src/cinema-iskorka-openapi-v3.yaml) | **OpenAPI v2.0 (Финальная версия):** полный контракт с модулем бонусной программы (карты, начисления 10%, списания до 50%) и отчетами. |
+| [`notes/postman-api-testing.md`](./notes/postman-api-testing.md) | **Тестирование REST API в Postman:** разбор коллекции CRUD-запросов, настройка переменных окружения и примеры JS-автотестов. |
+| [`src/postman-users-crud.json`](./src/postman-users-crud.json) | **Postman Collection (JSON):** экспортированная коллекция запросов (`GET`, `POST`, `PUT`, `DELETE`) со встроенными тестами (`pm.test`). |
+
