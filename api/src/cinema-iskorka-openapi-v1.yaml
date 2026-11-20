@@ -1,0 +1,463 @@
+openapi: 3.0.4
+info:
+  title: API Кинотеатр "Искорка"
+  description: |-
+    API для кинотеатра "Искорка"
+  version: 1.0.12
+servers: []
+paths:
+  /schedule:
+    get: 
+      tags:
+        - Расписание сеансов
+      summary: Запрос расписания сеансов
+      description: Метод для получения расписания сеансов
+      parameters:
+        - name: moviedate
+          in: query
+          schema:
+            $ref: '#/components/schemas/Moviedate'
+        - name: page_number
+          in: query
+          description: Номер запрашиваемой страницы (начиная с 1)
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: Количество элементов на странице
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties: 
+                    id_schedule:
+                      $ref: '#/components/schemas/Id_schedule'
+                    title:
+                      $ref: '#/components/schemas/Title'
+                    moviedate:
+                      $ref: '#/components/schemas/Moviedate'
+                    movietime:
+                      $ref: '#/components/schemas/Movietime'
+                    duration:
+                      $ref: '#/components/schemas/Duration'
+  /reservations:
+    get:
+      tags:
+      - Бронирования
+      summary: Запрос списка бронирований
+      description: Метод для получения списка бронирований Покупателя
+      responses: 
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id_reservation:
+                      $ref: '#/components/schemas/Id_reservation'
+                    phone:
+                      $ref: '#/components/schemas/Phone'
+                    createdatetime: 
+                      $ref: '#/components/schemas/Createdatetime'
+                    reservation_status:
+                      $ref: '#/components/schemas/Reservation_status'
+                    amount:
+                      $ref: '#/components/schemas/Amount'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    example: 752193
+                  message:
+                    type: string
+                    example: Пользователь не авторизован
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    example: 157436
+                  message:
+                    type: string
+                    example: Пользователь не авторизован                    
+    post:
+      tags:
+      - Бронирования
+      summary: Создание бронирования
+      description: Создание бронирования
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationRequestList'
+      responses:
+        "200":
+          description: ok
+          content: 
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationForList'
+  /schedule/{id_schedule}:
+    get:
+      tags:
+      - Посмотреть информацию о сеансе в роли Покупателя
+      - Посмотреть информацию о сеансе в роли Администратора
+      summary: Просмотр информации о сеансе
+      description: Просмотр информации о сеансе
+      parameters:
+        - name: id_schedule
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id_schedule'
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleForList'
+  /reservations/{id_reservation}:
+    get:
+      tags:
+      - Бронирования
+      summary: Просмотр информации о бронировании
+      description: Просмотр информации о бронировании
+      parameters:
+        - name: id_reservation
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id_reservation'
+      responses:
+        200:
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationForList'
+    put:
+      tags:
+      - Бронирования
+      summary: Редактирование бронирования
+      description: Полное изменение бронирования
+      parameters:
+        - name: id_reservation
+          in: path
+          required: true
+          schema:
+              $ref: '#/components/schemas/ReservationRequestList'
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationForList'
+  /reservations/{id_reservation}/reservation_status:
+    patch:
+      tags:
+      - Бронирования
+      summary: Изменение бронирования
+      description: Изменение статуса бронирования
+      parameters:
+        - name: id_reservation
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id_reservation'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reservation_status:
+                  $ref: '#/components/schemas/Reservation_status'
+      responses:
+        200:
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationForList'
+  /ticket/{id_ticket}:
+    patch:
+      tags:
+      - Бронирования
+      summary: Изменение бронирования
+      description: Изменение статуса билета в брони
+      parameters:
+        - name: id_ticket
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id_ticket'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ticket_status:
+                  $ref: '#/components/schemas/Ticket_status'
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationResponseList'
+  /schedule/{id_schedule}/movietime:
+    patch:
+      tags:
+      - Изменение времени сеанса для роли Администратор
+      summary: Изменение времени сеанса
+      description: Изменение времени сеанса
+      parameters:
+        - name: id_schedule
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id_schedule'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                movietime:
+                  $ref: '#/components/schemas/Movietime'
+      responses:
+        200:
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleForList'
+      
+      
+      
+            
+components:
+  schemas:
+    Id_schedule: 
+      type: integer
+      description: Идентификатор сеанса
+      example: 123
+    Title: 
+      type: string
+      description: Наименование фильма
+      example: "Мост в Терабитию"
+    Moviedate: 
+      type: string
+      format: date
+      description: Дата сеанса
+      example: "2023-09-23"
+    Movietime: 
+      type: string
+      format: time
+      description: Время сеанса
+      example: "10:00:00"
+    Duration: 
+      type: integer
+      description: Длительность сеанса
+      example: "96"
+    Id_reservation: 
+      type: integer
+      description: Идентификатор бронирования
+      example: 123
+    Createdatetime: 
+      type: string
+      format: date-time
+      description: Дата время создания брони
+    Reservation_status: 
+      type: string
+      description: Статус бронирования
+      enum:
+        - new
+        - done
+        - canceled
+    Amount:
+      type: string
+      description: Стоимость бронирования
+      example: 1400.00
+    Phone:
+      type: string
+      description: Номер телефона пользователя
+      pattern: \+7\(9\d{2}\)\d{4}-\d{3}
+    Schedule_status:
+      type: string
+      description: Статус сеанса
+      enum:
+        - завершен
+        - идет показ
+        - ожидается
+    Cinema_hall:
+      type: integer
+      description: Номер зала
+      example: 1
+    Row:
+      type: integer
+      description: Номер ряда
+      example: 1
+    Seat:
+      type: integer
+      description: Номер места
+      example: 1
+    Ticket_status:
+      type: string
+      description: Статус сеанса
+      enum:
+        - свободно
+        - забронировано
+    Price:
+      type: string
+      description: Стоимость билета
+      example: 700.00
+    Id_ticket:
+      type: integer
+      description: Идентификатор билета
+      example: 123
+    PositionsForResponseSchedule:
+      type: array
+      items:
+        type: object
+        properties:
+          row:
+            $ref: '#/components/schemas/Row'
+          seat:
+            $ref: '#/components/schemas/Seat'
+          ticket_status:
+            $ref: '#/components/schemas/Ticket_status'
+          price:
+            $ref: '#/components/schemas/Price'
+    ScheduleForList:
+      type: object
+      description: Информация о сеансе
+      properties:
+        id_schedule:
+          $ref: '#/components/schemas/Id_schedule'
+        moviedate:
+          $ref: '#/components/schemas/Moviedate'
+        movietime:
+          $ref: '#/components/schemas/Movietime'
+        duration:  
+          $ref: '#/components/schemas/Duration'
+        title:
+          $ref: '#/components/schemas/Title'
+        schedule_status:
+          $ref: '#/components/schemas/Schedule_status'
+        cinema_hall:
+          $ref: '#/components/schemas/Cinema_hall'
+        positions:
+          $ref: '#/components/schemas/PositionsForResponseSchedule'
+    PositionsForResponseReservation:
+      type: array
+      items:
+        type: object
+        properties:
+          row:
+            $ref: '#/components/schemas/Row'
+          seat:
+            $ref: '#/components/schemas/Seat'
+          price:
+            $ref: '#/components/schemas/Price'
+    ReservationForList:
+      type: object
+      description: Информация о бронировании
+      properties:
+        id_reservation:
+          $ref: '#/components/schemas/Id_reservation'
+        phone:
+          $ref: '#/components/schemas/Phone'
+        createdatetime:
+          $ref: '#/components/schemas/Createdatetime'
+        reservation_status:
+          $ref: '#/components/schemas/Reservation_status'
+        moviedate:
+          $ref: '#/components/schemas/Moviedate'
+        movietime:
+          $ref: '#/components/schemas/Movietime'
+        title:
+          $ref: '#/components/schemas/Title'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        cinema_hall:
+          $ref: '#/components/schemas/Cinema_hall'
+        positions:
+          $ref: '#/components/schemas/PositionsForResponseReservation'
+    PositionsForRequestReservation:
+      type: array
+      items:
+        type: object
+        properties: 
+          row:
+            $ref: '#/components/schemas/Row'
+          seat:
+            $ref: '#/components/schemas/Seat' 
+    ReservationRequestList:
+      type: object
+      description: Бронирование
+      properties:
+        moviedate:
+          $ref: '#/components/schemas/Moviedate'
+        movietime:
+          $ref: '#/components/schemas/Movietime'
+        title:
+          $ref: '#/components/schemas/Title'
+        cinema_hall:
+          $ref: '#/components/schemas/Cinema_hall'
+        positions:
+          $ref: '#/components/schemas/PositionsForRequestReservation'
+    ReservationResponseList:
+      type: object
+      description: Расписание сеансов
+      properties:
+        id_reservation:
+          $ref: '#/components/schemas/Id_reservation'
+        createdatetime:
+          $ref: '#/components/schemas/Createdatetime'
+        reservation_status:
+          $ref: '#/components/schemas/Reservation_status'
+        moviedate:
+          $ref: '#/components/schemas/Moviedate'
+        movietime:
+          $ref: '#/components/schemas/Movietime'
+        title:
+          $ref: '#/components/schemas/Title'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        cinema_hall:
+          $ref: '#/components/schemas/Cinema_hall'
+        positions:
+          $ref: '#/components/schemas/PositionsForResponseSchedule'
+    
+    
+      
+        
+    
+  
