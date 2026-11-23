@@ -4,9 +4,11 @@
 **Стандарт документа:** IEEE 830–1998 (Software Requirements Specification)  
 **Контекст:** Формализация системных, функциональных, интерфейсных и нефункциональных требований к продукту на базе исследования пользовательского пути и пользовательских историй.  
 **Связанные артефакты:**
-* [Карта пользовательского пути (Customer Journey Map)](./cjm-example-weather.md) — исследование сценариев, барьеров и продуктовых решений.
-* [Формализованный реестр требований к ПО «Погода»](./requirements-example-weather.md) — сводная классификация требований.
-* [Пользовательские истории и критерии приёмки (MVP)](./user-stories-example-weather.md) — детализация пользовательских сценариев и Acceptance Criteria.
+* [Карта пользовательского пути (Customer Journey Map)](./example-weather-cjm.md) — исследование сценариев, барьеров и продуктовых решений.
+* [Формализованный реестр требований к ПО «Погода»](./example-weather-requirements.md) — сводная классификация требований.
+* [Пользовательские истории и критерии приёмки (MVP)](./example-weather-user-stories.md) — детализация пользовательских сценариев и Acceptance Criteria.
+* [Бэклог и план-график разработки (Roadmap)](./example-weather-backlog-and-roadmap.md) — декомпозиция задач по спринтам (MVP и Release 2).
+
 
 ---
 
@@ -33,9 +35,10 @@
 
 ##### 1.4. Ссылки на нормативные и проектные документы
 1. Стандарт IEEE Std 830-1998 *«IEEE Recommended Practice for Software Requirements Specifications»*.
-2. [Customer Journey Map: мобильное приложение «Погода»](./cjm-example-weather.md).
-3. [Формализованный реестр требований к ПО «Погода»](./requirements-example-weather.md).
-4. [Пользовательские истории и критерии приёмки](./user-stories-example-weather.md).
+2. [Customer Journey Map: мобильное приложение «Погода»](./example-weather-cjm.md).
+3. [Формализованный реестр требований к ПО «Погода»](./example-weather-requirements.md).
+4. [Пользовательские истории и критерии приёмки](./example-weather-user-stories.md).
+
 
 
 ##### 1.5. Краткий обзор документа
