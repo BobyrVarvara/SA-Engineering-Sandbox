@@ -9,122 +9,137 @@
 #### 1. Фильтрация, агрегация и подсчёт рейтингов
 
 ##### 1.1. Поиск фильма с наибольшим количеством оценок `5.0`
-* **Задача:** Объединить таблицы оценок (`ratings.csv`) и справочник фильмов (`movies.csv`) по `movieId` и определить фильм с максимальным числом максимальных оценок (`rating == 5.0`).
-* **Методы:** `pd.merge(..., how='left')`, булева фильтрация, `.value_counts()`.
+* **Контекст и входные данные:** Есть две таблицы из датасета MovieLens — лог пользовательских оценок `ratings.csv` (`userId`, `movieId`, `rating`, `timestamp`) и справочник фильмов `movies.csv` (`movieId`, `title`, `genres`).
+* **Бизнес-задача:** Объединить таблицы по идентификатору фильма (`movieId`), отфильтровать только максимальные оценки (`5.0`) и определить фильм-лидер по количеству таких оценок.
+* **Ожидаемый результат:** Название фильма с наибольшим числом оценок `5.0` (`Shawshank Redemption, The (1994)`).
 
 ```python
 import pandas as pd
 
-data_movies = pd.read_csv('movies.csv')
-data_ratings = pd.read_csv('ratings.csv')
+data_movies = pd.read_csv('movies.csv')   # загрузили файл movies.csv
+data_ratings = pd.read_csv('ratings.csv') # загрузили файл ratings.csv
 
-movies_with_ratings = pd.merge(data_ratings, data_movies, on='movieId', how='left')
+movies_with_ratings = pd.merge(data_ratings, data_movies, on='movieId', how='left') # к файлу ratings.csv присоединили данные из файла movies.csv по полю movieId
 
-# Вариант 1: лаконичный подсчёт через value_counts() (рекомендуемый)
-top_movie = movies_with_ratings[movies_with_ratings['rating'] == 5.0]['title'].value_counts().head(1)
-print(top_movie)  # Shawshank Redemption, The (1994)
-
-# Вариант 2: через группировку по паре полей (movieId, title)
-top_movie_grouped = (
-    movies_with_ratings[movies_with_ratings['rating'] == 5.0]
+# Исходное решение через группировку
+five_star_ratings_max = (
+    movies_with_ratings[movies_with_ratings['rating'] == 5]
     .groupby(['movieId', 'title'])['movieId']
     .count()
     .sort_values(ascending=False)
     .head(1)
-)
+) # отфильтровали фильмы с рейтингом 5, сгруппировали по полям movieId и title, посчитали количество и отсортировали по убыванию, выбрали 1 строку для результата
+five_star_ratings_max.head() # результат: Shawshank Redemption, The (1994)
+
+# Более короткий вариант с методом value_counts() (по рекомендации преподавателя)
+movies_with_ratings[movies_with_ratings['rating'] == 5]['title'].value_counts().head(1)
 ```
 
 ##### 1.2. Многоуровневая фильтрация и суммирование показателей (`power.csv`)
-* **Задача:** Посчитать суммарное потребление энергии (`quantity`) для стран Прибалтики (`Latvia`, `Lithuania`, `Estonia`) по категориям `4`, `12` и `21` за период с `2005` по `2010` год, исключив отрицательные значения.
-* **Методы:** `.isin()`, `.between()`, логические маски `&`, `.groupby().sum()`.
+* **Контекст и входные данные:** Дан датасет энергопотребления `power.csv` со столбцами `country` (страна), `year` (год), `quantity` (объём потребления) и `category` (код категории ресурса). В данных встречаются корректировочные отрицательные значения `quantity`.
+* **Бизнес-задача:** Рассчитать суммарное потребление энергии для стран Прибалтики (`Latvia`, `Lithuania`, `Estonia`) строго по категориям `4`, `12` и `21` за период с `2005` по `2010` год включительно, исключив из расчёта отрицательные значения.
+* **Ожидаемый результат:** Общая сумма потребления по региону и разбивка суммы в разрезе трёх стран.
 
 ```python
-data_power = pd.read_csv('power.csv')
+data_power = pd.read_csv('power.csv') # загрузили файл power.csv
 
-baltic_countries = ['Latvia', 'Lithuania', 'Estonia']
-target_categories = [4, 12, 21]
-
-filtered_power = data_power[
-    data_power['country'].isin(baltic_countries)
-    & data_power['category'].isin(target_categories)
-    & data_power['year'].between(2005, 2010)
-    & (data_power['quantity'] > 0)
+filtred_category = data_power[
+    (
+        (data_power['country'] == 'Latvia') | # отфильтровали страны Прибалтики: Латвия, Литва и Эстония
+        (data_power['country'] == 'Lithuania') |
+        (data_power['country'] == 'Estonia')
+    ) &
+    (
+        (data_power['category'] == 4) | # отфильтровали категории 4, 12, 21
+        (data_power['category'] == 12) |
+        (data_power['category'] == 21)
+    ) &
+    (
+        (data_power['quantity'] > 0) # отфильтровали положительные значения quantity
+    ) &
+    (
+        (data_power['year'] >= 2005) # отфильтровали год больше либо равный 2005
+    ) &
+    (
+        (data_power['year'] <= 2010) # отфильтровали год меньший либо равный 2010
+    )
 ]
 
-total_consumption = filtered_power['quantity'].sum()
-print(f"Суммарное потребление стран Прибалтики (2005–2010): {total_consumption}")
+result = filtred_category['quantity'].sum() # просуммировали в отфильтрованном массиве значения по полю quantity
+print(f'Суммарное потребление для стран Прибалтики (Латвия, Литва и Эстония) категорий 4, 12 и 21 за период с 2005 по 2010 года равно {result}')
 
-# Детализация по каждой стране
-by_country = filtered_power.groupby('country', as_index=False)['quantity'].sum()
-print(by_country)
+filtred_category[['country', 'quantity']].groupby('country').sum('quantity') # результат в виде таблицы с суммарными данными quantity в разрезе стран Прибалтики
 ```
 
 ---
 
-#### 2. Классификация данных: векторизация (`.loc`) vs функции (`.apply`)
+#### 2. Классификация данных: векторизация (`.loc`) и функции (`.apply`)
 
 ##### 2.1. Сегментация источников трафика (`visit_log.csv`)
-* **Задача:** Создать столбец `source_type` по бизнес-правилам:
-  1. Для `yandex` и `google` — установить `'organic'`.
-  2. Для `paid` и `email` из региона `'Russia'` — установить `'ad'`.
-  3. Для `paid` и `email` не из `'Russia'` — установить `'other'`.
-  4. Для остальных источников — оставить исходное значение `traffic_source`.
-* **Методы:** Векторизованное присваивание через `.loc[mask, 'col']` (работает в десятки раз быстрее построчного `.apply()` на больших таблицах).
+* **Контекст и входные данные:** Дан лог визитов сайта `visit_log.csv` (разделитель `;`), содержащий источник перехода `traffic_source` и регион пользователя `region`. Для маркетинговой аналитики нужно сгруппировать разрозненные каналы в единую классификацию `source_type`.
+* **Бизнес-задача:** Добавить столбец `source_type` по следующим правилам:
+  1. Если `traffic_source` равен `'yandex'` или `'google'` — присвоить `'organic'`.
+  2. Для источников `'paid'` и `'email'` из региона `'Russia'` — присвоить `'ad'`.
+  3. Для источников `'paid'` и `'email'` из любого другого региона — присвоить `'other'`.
+  4. Для всех остальных источников — перенести значение из `traffic_source` без изменений.
+* **Ожидаемый результат:** Датафрейм с заполненным столбцом `source_type` (реализовано через быстрый метод `.loc` по рекомендации преподавателя).
 
 ```python
-visit_log = pd.read_csv('visit_log.csv', sep=';')
+visit_log = pd.read_csv('visit_log.csv', sep=';') # загрузили файл с логами
 
-# По умолчанию копируем исходный источник
 visit_log['source_type'] = visit_log['traffic_source']
+visit_log.loc[visit_log.traffic_source.isin(['yandex', 'google']), 'source_type'] = 'organic'
+visit_log.loc[visit_log.traffic_source.isin(['paid', 'email']) & (visit_log.region == 'Russia'), 'source_type'] = 'ad'
+visit_log.loc[visit_log.traffic_source.isin(['paid', 'email']) & (visit_log.region != 'Russia'), 'source_type'] = 'other'
 
-# Правило 1: поисковый трафик -> organic
-visit_log.loc[visit_log['traffic_source'].isin(['yandex', 'google']), 'source_type'] = 'organic'
-
-# Правило 2: платный/email трафик из России -> ad
-is_paid_or_email = visit_log['traffic_source'].isin(['paid', 'email'])
-visit_log.loc[is_paid_or_email & (visit_log['region'] == 'Russia'), 'source_type'] = 'ad'
-
-# Правило 3: платный/email трафик не из России -> other
-visit_log.loc[is_paid_or_email & (visit_log['region'] != 'Russia'), 'source_type'] = 'other'
-
-print(visit_log[['traffic_source', 'region', 'source_type']].head(10))
+visit_log.head(25)
 ```
 
 ##### 2.2. Классификация рейтингов и гео-разметка поисковых запросов (`.apply`)
-* **Задача 1:** Разметить оценки фильмов на категории: `<= 2` («низкий рейтинг»), `<= 4` («средний рейтинг»), `4.5` и `5` («высокий рейтинг»).
-* **Задача 2:** По справочнику городов (`geo_data`) определить регион для каждого поискового запроса из `keywords.csv` (если город не найден — `'undefined'`).
+* **Контекст и входные данные:**
+  1. Таблица оценок фильмов `ratings.csv` (шкала от `0.5` до `5.0`).
+  2. Таблица поисковых запросов `keywords.csv` (столбец `keyword`) и словарь соответствия городов макрорегионам `geo_data`.
+* **Бизнес-задача:**
+  1. Категоризировать числовые оценки фильмов в столбец `class`: `<= 2` — «низкий рейтинг», `<= 4` — «средний рейтинг», `4.5` и `5` — «высокий рейтинг».
+  2. Написать гео-классификатор: если текст поискового запроса содержит упоминание города из справочника `geo_data`, проставить в столбец `region` название макрорегиона, иначе — `'undefined'`.
 
 ```python
-# 1. Классификация оценок
-def classify_rating(rating: float) -> str:
-    if rating <= 2:
-        return 'низкий рейтинг'
-    elif rating <= 4:
-        return 'средний рейтинг'
-    elif rating in (4.5, 5.0):
-        return 'высокий рейтинг'
-    return 'не определено'
+# 1. Классификация фильмов по оценкам
+data_movies = pd.read_csv('movies.csv')   # загрузили файл movies.csv
+data_ratings = pd.read_csv('ratings.csv') # загрузили файл ratings.csv
 
-data_ratings['class'] = data_ratings['rating'].apply(classify_rating)
+movies_with_ratings = pd.merge(data_ratings, data_movies, on='movieId', how='left')
+
+def movies_rate(row):
+    if row <= 2:
+        return 'низкий рейтинг'
+    elif row <= 4:
+        return 'средний рейтинг'
+    elif (row == 4.5) | (row == 5):
+        return 'высокий рейтинг'
+
+data_ratings['class'] = data_ratings['rating'].apply(movies_rate) # применили функцию к дф data_ratings
+movies_with_ratings['class'] = movies_with_ratings['rating'].apply(movies_rate) # применили функцию к объединённому дф
+movies_with_ratings.head()
 
 # 2. Гео-классификатор поисковых запросов
-data_keywords = pd.read_csv('keywords.csv')
-
+data_keywords = pd.read_csv('keywords.csv') # загрузили файл keywords.csv
 geo_data = {
     'Центр': ['москва', 'тула', 'ярославль'],
     'Северо-Запад': ['петербург', 'псков', 'мурманск'],
-    'Дальний Восток': ['владивосток', 'сахалин', 'хабаровск'],
-}
+    'Дальний Восток': ['владивосток', 'сахалин', 'хабаровск']
+} # правила распределения по регионам
 
-def detect_region(keyword: str) -> str:
-    keyword_lower = str(keyword).lower()
-    for region, cities in geo_data.items():
-        if any(city in keyword_lower for city in cities):
-            return region
-    return 'undefined'
+def geo(row):
+    for region, cities in geo_data.items(): # "раскрываем" словарь на ключи и значения
+        for city in cities: # проходимся циклом по значениям (городам)
+            if city in row: # если поисковый запрос содержит название города региона, возвращаем этот регион
+                return region
+    return 'undefined' # если поисковый запрос не содержит названия города, ставим 'undefined'
 
-data_keywords['region'] = data_keywords['keyword'].apply(detect_region)
-print(data_keywords[data_keywords['region'] != 'undefined'].head(10))
+data_keywords['region'] = data_keywords['keyword'].apply(geo) # применяем функцию: в столбец 'region' пропишется наименование региона
+check_filtered = data_keywords[data_keywords['region'] != 'undefined']
+check_filtered.head(50)
 ```
 
 ---
@@ -132,60 +147,69 @@ print(data_keywords[data_keywords['region'] != 'undefined'].head(10))
 #### 3. Работа с регулярными выражениями и сводными таблицами (`pivot_table`)
 
 ##### 3.1. Фильтрация новостных URL по регулярному выражению
-* **Задача:** Из файла `URLs.txt` отобрать только ссылки на новостные статьи, шаблон которых содержит конструкцию `/`, далее 8 цифр, далее дефис `-` (например, `/20180514-news-title`).
-* **Методы:** `Series.str.contains(pattern, regex=True)`.
+* **Контекст и входные данные:** Дан файл `URLs.txt` со списком всех ссылок новостного портала (рубрики, спецпроекты, служебные разделы и сами статьи). Известно, что URL страницы с текстом новости всегда содержит шаблон: символ `/`, за которым идут ровно 8 цифр (дата публикации) и дефис `-` (например, `/20180514-news-title`).
+* **Бизнес-задача:** Загрузить список ссылок в `DataFrame` и отфильтровать только страницы с текстами новостей с помощью регулярного выражения.
+* **Ожидаемый результат:** Выборка `DataFrame`, содержащая только новостные URL.
 
 ```python
-urls_df = pd.read_csv('URLs.txt')
-news_pattern = r'/\d{8}-'
+import re
 
-news_urls = urls_df[urls_df['url'].str.contains(news_pattern, regex=True, na=False)]
-print(news_urls.head(10))
+URLs = pd.read_csv('URLs.txt') # загрузили файл с адресами
+regex_pattern = r'/\d{8}-' # создали переменную с паттерном согласно задания
+URLs[URLs['url'].str.contains(regex_pattern, regex=True)].head(25) # отфильтровали строки, содержащие паттерн
 ```
 
 ##### 3.2. Расчёт среднего времени жизни (Lifetime) активных пользователей
-* **Задача:** По логу оценок `ratings.csv` найти пользователей, поставивших более 100 оценок, и рассчитать для них среднее время жизни (`max(timestamp) - min(timestamp)`) с переводом из секунд в дни.
-* **Методы:** `.pivot_table()`, кастомная функция агрегации, фильтрация `.loc`.
+* **Контекст и входные данные:** В таблице `ratings.csv` каждая оценка пользователя зафиксирована с меткой времени `timestamp` (в секундах Unix-времени). Под временем жизни пользователя понимается разница между его последней (`max`) и первой (`min`) оценкой.
+* **Бизнес-задача:** Выделить сегмент лояльных пользователей, которые выставили строго более 100 оценок, и рассчитать для этого сегмента среднее время жизни в днях (`1 день = 86 400 секунд`).
+* **Ожидаемый результат:** Среднее время жизни активного пользователя в днях (целое число).
 
 ```python
-ratings = pd.read_csv('ratings.csv')
+ratings_file_ = pd.read_csv('ml-latest-small/ratings.csv') # загрузили файл с рейтингами
 
-user_stats = ratings.pivot_table(
+ratings_file_pivot_ = ratings_file_.pivot_table( # с помощью сводной таблицы в разрезе userId вывели количество оценок по полю рейтинг и время жизни пользователей
     index='userId',
     values=['rating', 'timestamp'],
     aggfunc={
         'rating': 'count',
-        'timestamp': lambda x: x.max() - x.min(),
-    },
+        'timestamp': lambda x: x.max() - x.min()
+    }
 )
+filtered_pivot_ = ratings_file_pivot_.loc[ratings_file_pivot_['rating'] > 100].reset_index() # отфильтровали пользователей, у которых более 100 оценок
+filtered_pivot_['days'] = filtered_pivot_['timestamp'] / 86400 # добавили вычисляемый столбец с переводом в дни
 
-active_users = user_stats.loc[user_stats['rating'] > 100].copy()
-active_users['lifetime_days'] = active_users['timestamp'] / 86400
-
-avg_lifetime_days = int(active_users['lifetime_days'].mean())
-print(f"Среднее время жизни пользователей (> 100 оценок): {avg_lifetime_days} дн.")
+result = filtered_pivot_['days'].mean().astype(int) # посчитали среднее значение, перевели в целое
+print(f'Среднее время жизни пользователей, которые выставили более 100 оценок, {result} дня')
 ```
 
-##### 3.3. Проверка продуктовой гипотезы о рейтинге фильмов по годам выпуска
-* **Задача:** Извлечь год выпуска (1950–2010) из строкового названия фильма (если год не указан — присвоить `1900`), рассчитать средний рейтинг по годам и отсортировать по убыванию.
+##### 3.3. Проверка продуктовой гипотезы о среднем рейтинге фильмов по годам выпуска
+* **Контекст и входные данные:** В справочнике `movies.csv` год выпуска фильма указан внутри строкового названия `title` (например, `Toy Story (1995)`), но формат записи не стандартизирован.
+* **Бизнес-задача:** Проверить гипотезу о том, что с ростом года выпуска средний рейтинг фильмов снижается. Для этого извлечь из названия год в диапазоне `1950–2010` (если год из диапазона не найден — проставить `1900`), сгруппировать оценки по годам и отсортировать результат по убыванию среднего рейтинга.
+* **Ожидаемый результат:** Таблица соответствия `год выпуска -> средний рейтинг`, отсортированная от самых высокооценённых годов к низким.
 
 ```python
-years_range = list(range(1950, 2011))
+df_movies = pd.read_csv('movies.csv')   # загрузили файл movies.csv
+df_ratings = pd.read_csv('ratings.csv') # загрузили файл ratings.csv
 
-def extract_production_year(title: str) -> int:
-    for year in years_range:
-        if str(year) in str(title):
+df_movies_ratings = pd.merge(df_ratings, df_movies, on='movieId', how='left') # к файлу ratings.csv присоединили данные из файла movies.csv по полю movieId
+years = list(range(1950, 2011)) # в переменную years записали список из всех годов с 1950 по 2010 года
+
+def production_year(title):
+    for year in years: # в цикле прошлись по списку годов от 1950 до 2010
+        if str(year) in title: # если год из списка присутствует в названии фильма, возвращать год
             return year
-    return 1900
+    return 1900 # если ни один из номеров года списка years не встретился в названии фильма, то возвращается 1900 год
 
-movies_with_ratings['year'] = movies_with_ratings['title'].apply(extract_production_year)
+df_movies_ratings['year'] = df_movies_ratings['title'].apply(production_year) # применили функцию: в столбец 'year' записывается год, если он присутствует в названии фильма в столбце 'title'
 
-ratings_by_year = (
-    movies_with_ratings.groupby('year', as_index=False)['rating']
+ratings_years = (
+    df_movies_ratings[['rating', 'year']]
+    .groupby(by='year')
     .mean()
+    .reset_index()
     .sort_values('rating', ascending=False)
-)
-print(ratings_by_year.head(10))
+) # сгруппировали по году, вывели среднее значение рейтинга, с помощью .reset_index() вывели заголовки таблицы одной строкой, отсортировали по убыванию рейтинга
+ratings_years.head(50) # смотрим 50 записей того, что получилось
 ```
 
 ---
@@ -193,37 +217,57 @@ print(ratings_by_year.head(10))
 #### 4. Объединение таблиц (`pd.merge`) и парсинг HTML-таблиц
 
 ##### 4.1. Сборка витрины выручки по видам перевозок (`outer` и `left` join)
-* **Задача:** Объединить три независимых источника выручки (`rzd`, `auto`, `air`) так, чтобы не потерять клиентов, пользовавшихся только одним видом транспорта (`how='outer'`), а затем обогатить витрину адресами из справочника `client_base` (`how='left'`).
+* **Контекст и входные данные:** Статистика логистической компании хранится в четырёх независимых таблицах: выручка по железнодорожным (`rzd`), автомобильным (`auto`) и авиаперевозкам (`air`), а также справочник адресов всех клиентов (`client_base`). При этом разные клиенты пользуются разными наборами услуг (не у всех есть выручка во всех трёх таблицах).
+* **Бизнес-задача:** Сформировать две итоговые витрины:
+  1. Сводную таблицу по всем трём видам выручки для каждого активного `client_id` без потери клиентов, у которых была выручка хотя бы по одному направлению (`how='outer'`).
+  2. Аналогичную таблицу выручки, обогащённую адресами клиентов из `client_base` (`how='left'`), не добавляя клиентов без выручки.
+* **Ожидаемый результат:** Две объединённые таблицы с корректно сохранившимися ключами `client_id`.
 
 ```python
-rzd = pd.DataFrame({'client_id':, 'rzd_revenue': [1093, 2810, 10283, 5774, 981]})
-auto = pd.DataFrame({'client_id':, 'auto_revenue': [57483, 83, 912, 4834, 98]})
-air = pd.DataFrame({'client_id':, 'air_revenue': [81, 4, 13, 173]})
-
-client_base = pd.DataFrame({
-    'client_id':,
-    'address': [
-        'Комсомольская 4', 'Энтузиастов 8а', 'Левобережная 1а', 'Мира 14',
-        'ЗЖБИиДК 1', 'Строителей 18', 'Панфиловская 33', 'Мастеркова 4'
-    ]
-})
-
-# 1. Таблица по всем видам выручки без потери клиентов (FULL OUTER JOIN)
-revenue_all = (
-    rzd.merge(auto, on='client_id', how='outer')
-       .merge(air, on='client_id', how='outer')
+rzd = pd.DataFrame(
+    {
+        'client_id':,
+        'rzd_revenue': [1093, 2810, 10283, 5774, 981]
+    }
 )
 
-# 2. Обогащение адресами клиентов (LEFT JOIN)
-revenue_with_address = revenue_all.merge(client_base, on='client_id', how='left')
-print(revenue_with_address)
+auto = pd.DataFrame(
+    {
+        'client_id':,
+        'auto_revenue': [57483, 83, 912, 4834, 98]
+    }
+)
+
+air = pd.DataFrame(
+    {
+        'client_id':,
+        'air_revenue': [81, 4, 13, 173]
+    }
+)
+
+client_base = pd.DataFrame(
+    {
+        'client_id':,
+        'address': ['Комсомольская 4', 'Энтузиастов 8а', 'Левобережная 1а', 'Мира 14', 'ЗЖБИиДК 1',
+                    'Строителей 18', 'Панфиловская 33', 'Мастеркова 4']
+    }
+)
+
+result = pd.merge(rzd, auto, on='client_id', how='outer') # присоединили к таблице rzd таблицу auto, используя outer, чтобы не потерять данные, если был доход от auto, но не было от rzd
+result_revenue = pd.merge(result, air, on='client_id', how='outer') # присоединили к полученной таблице данные по air, используя outer, чтобы не потерять данные
+result_revenue.head(25)
+
+result_revenue_adress = pd.merge(result_revenue, client_base, on='client_id', how='left') # к таблице с выручкой (по типам: rzd, auto, air) через left присоединяем адреса, используем left, т.к. нам первична информация по выручке
+result_revenue_adress.head(25)
 ```
 
 ##### 4.2. Импорт табличных данных с веб-страницы (`pd.read_html`)
-* **Задача:** Извлечь HTML-таблицу со страницы технической документации в `DataFrame`.
+* **Контекст и входные данные:** Веб-страница официальной документации Microsoft содержит HTML-таблицы с описанием функций языка Power Query M.
+* **Бизнес-задача:** Автоматически извлечь первую HTML-таблицу со страницы напрямую в `pandas.DataFrame` для дальнейшей обработки без ручного копирования.
+* **Ожидаемый результат:** `DataFrame` со структурированными строками и столбцами веб-таблицы.
 
 ```python
 tables = pd.read_html('https://microsoft.com', encoding='utf-8')
-df_functions = tables[0]
-print(df_functions.head())
+tables[0]
 ```
+
