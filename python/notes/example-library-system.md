@@ -2,7 +2,7 @@
 
 **Направление:** Основы Python: функции, словари, вложенные структуры данных и `match / case`  
 **Стек:** Python 3.10+ (стандартная библиотека)  
-**Контекст:** Разработка консольного приложения для учёта книг и управления местами хранения (полками).
+**Контекст:** Консольное приложение для учёта книг и управления местами хранения (полками). В коде учтены рекомендации код-ревью: убраны избыточные `return` перед `print()` и лишние циклы при проверке ключей словаря `directories` (используется оператор `in` и условные конструкции `if / elif / else`).
 
 ---
 
@@ -22,7 +22,7 @@
 
 ---
 
-#### 2. Исходные данные и полный код программы
+#### 2. Исходные данные и код программы
 
 ```python
 books = [
@@ -38,117 +38,124 @@ directories = {
 }
 
 
-def find_book_info(book_number: str) -> str:
-    """Возвращает название книги и её автора по регистрационному номеру."""
+def book_info():
+    """
+    Функция помогает найти название книги и её автора по номеру.
+    Логика:
+    Пользователь вводит номер книги,
+    если книга есть в базе, то выводится ее название и автор,
+    если книги нет в базе, то пользователю выводится сообщение о том, что книга не найдена в базе.
+    """
+    num_book = input('Введите номер книги: \n')
     for book in books:
-        if book['number'] == book_number:
-            return f"Название книги: {book['title']}\nАвтор: {book['author']}"
-    return "Книга не найдена в базе."
+        if book['number'] == num_book:
+            print(f"Название книги: {book['title']} \nАвтор: {book['author']}")
+            return
+    print("Книга не найдена в базе")
 
 
-def find_book_shelf(book_title: str) -> str:
-    """Возвращает номер полки, на которой хранится книга, по её названию."""
-    target_number = None
+def get_shelf():
+    """
+    Функция помогает найти номер полки, на которой расположена книга по ее названию.
+    Логика:
+    Пользователь вводит название книги,
+    если книга есть в базе, то выводится номер полки, на которой она расположена,
+    если книги нет в базе, то пользователю выводится сообщение о том, что книга не найдена в базе.
+    """
+    book_id = []
+    name_book = input('Введите название книги: \n')
     for book in books:
-        if book_title.lower() in book['title'].lower():
-            target_number = book['number']
+        if name_book in book['title']:
+            book_id = book['number']
             break
-
-    if target_number:
-        for shelf, shelf_books in directories.items():
-            if target_number in shelf_books:
-                return f"Книга хранится на полке: {shelf}"
-
-    return "Книга не найдена в базе."
+    for shelf, book_on_shelf in directories.items():
+        if book_id in book_on_shelf:
+            print(f"Книга хранится на полке: {shelf}")
+            return
+    print("Книга не найдена в базе")
 
 
-def get_all_info() -> str:
-    """Формирует сводный отчёт по всем книгам и полкам их хранения."""
-    # Строим обратный индекс {book_number: shelf} для быстрого поиска без вложенных циклов
-    book_to_shelf = {
-        book_num: shelf
-        for shelf, shelf_books in directories.items()
-        for book_num in shelf_books
-    }
-
-    lines = []
+def get_info():
+    """
+    Функция помогает посмотреть информацию о книгах и местах хранения.
+    Логика: После запуска функции выводится следующая информация:
+    номер книги, жанр, название, автор, полка хранения.
+    """
     for book in books:
-        shelf = book_to_shelf.get(book['number'], 'не назначена')
-        lines.append(
-            f"№: {book['number']}, жанр: {book['genre']}, "
-            f"название: {book['title']}, автор: {book['author']}, полка хранения: {shelf}"
-        )
-    return "\n".join(lines)
+        for shelf, book_on_shelf in directories.items():
+            if book['number'] in book_on_shelf:
+                print(
+                    f"№: {book['number']}, жанр: {book['genre']}, "
+                    f"название: {book['title']}, автор: {book['author']}, полка хранения: {shelf}"
+                )
 
 
-def add_shelf(new_shelf: str) -> str:
-    """Добавляет новую пустую полку, если её ещё нет в справочнике."""
-    if new_shelf in directories:
-        current_shelves = ', '.join(directories.keys())
-        return f"Такая полка уже существует. Текущий перечень полок: {current_shelves}."
-
-    directories[new_shelf] = []
-    current_shelves = ', '.join(directories.keys())
-    return f"Полка добавлена. Текущий перечень полок: {current_shelves}."
-
-
-def delete_shelf(shelf_to_delete: str) -> str:
-    """Удаляет пустую полку из справочника."""
-    current_shelves = ', '.join(directories.keys())
-
-    if shelf_to_delete not in directories:
-        return f"Такой полки не существует. Текущий перечень полок: {current_shelves}."
-
-    if directories[shelf_to_delete]:
-        return (
-            f"На полке есть книги, удалите их перед удалением полки. "
-            f"Текущий перечень полок: {current_shelves}."
-        )
-
-    del directories[shelf_to_delete]
-    updated_shelves = ', '.join(directories.keys())
-    return f"Полка удалена. Текущий перечень полок: {updated_shelves}."
+def add_shelf():
+    """
+    Функция позволяет добавить новую полку.
+    Логика:
+    Пользователь вводит номер полки.
+    Если полка с таким номером существует, полка не создается и не перезаписывается.
+    Если полка с таким номером не существует, полка создается.
+    """
+    new_shelf = input('Введите номер полки: \n')
+    if new_shelf in directories.keys():
+        print(f"Такая полка уже существует. Текущий перечень полок: {(', '.join(list(directories.keys())))}.")
+    else:
+        directories.setdefault(new_shelf, [])
+        print(f"Полка добавлена. Текущий перечень полок: {(', '.join(list(directories.keys())))}.")
 
 
-def main() -> None:
-    """Основной цикл обработки пользовательских команд."""
-    prompt = (
-        "\nДоступные команды (вводить на латинице):\n"
-        "  book_info — найти название книги и автора по номеру\n"
-        "  shelf     — узнать полку хранения по названию книги\n"
-        "  all       — вывести полную информацию по всем книгам\n"
-        "  add_shelf — добавить новую полку\n"
-        "  del_shelf — удалить пустую полку\n"
-        "  q         — выйти из программы\n\n"
-        "Введите команду: "
-    )
-
-    while True:
-        user_command = input(prompt).strip().lower()
-        match user_command:
-            case 'q':
-                print("Программа завершает работу.")
-                break
-            case 'book_info':
-                num = input("Введите номер книги: ").strip()
-                print(find_book_info(num))
-            case 'shelf':
-                title = input("Введите название книги: ").strip()
-                print(find_book_shelf(title))
-            case 'all':
-                print(get_all_info())
-            case 'add_shelf':
-                shelf = input("Введите номер новой полки: ").strip()
-                print(add_shelf(shelf))
-            case 'del_shelf':
-                shelf = input("Введите номер полки для удаления: ").strip()
-                print(delete_shelf(shelf))
-            case _:
-                print(f"Некорректная команда: {user_command}")
+def delet_shelf():
+    """
+    Функция удаляет полку.
+    Логика:
+    Пользователь вводит номер полки.
+    Если полка с таким номером существует и на полке отсутствуют книги, полка удаляется.
+    Если полка с таким номером существует и на полке есть книги, полка не удаляется.
+    Если полки с таким номером не существует, выводится предупреждение.
+    """
+    del_shelf = input('Введите номер полки: \n')
+    if del_shelf in directories.keys() and directories[del_shelf] != []:
+        print(f"На полке есть книги, удалите их перед удалением полки. Текущий перечень полок: {(', '.join(list(directories.keys())))}.")
+    elif del_shelf in directories.keys() and directories[del_shelf] == []:
+        del directories[del_shelf]
+        print(f"Полка удалена. Текущий перечень полок: {(', '.join(list(directories.keys())))}.")
+    else:
+        print(f"Такой полки не существует. Текущий перечень полок: {(', '.join(list(directories.keys())))}.")
 
 
-if __name__ == '__main__':
-    main()
+prompt = """
+! внимание!
+
+команды вводить в латинице
+названия книг вводить в кириллице
+
+введите команду 'book_info' чтобы найти название книги и её автора
+введите команду 'shelf' чтобы по названию книги узнать, на какой полке она хранится
+введите команду 'all' чтобы увидеть полную информацию по всем книгам
+введите команду 'add_shelf' чтобы добавить новую полку
+введите команду 'del_shelf' чтобы удалить существующую полку из данных (только если она пустая)
+или введите 'q' для выхода
+
+"""
+
+while True:
+    user_command = input(prompt).lower()
+    match user_command:
+        case 'q':
+            print(f"Вы ввели: {user_command} - программа завершает работу.")
+            break
+        case 'book_info':
+            book_info()
+        case 'shelf':
+            get_shelf()
+        case 'all':
+            get_info()
+        case 'add_shelf':
+            add_shelf()
+        case 'del_shelf':
+            delet_shelf()
+        case _:
+            print(f"Вы ввели: {user_command} - это некорректная команда")
 ```
-
-
