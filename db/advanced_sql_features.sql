@@ -160,7 +160,7 @@ SELECT hr.get_vacancy_count('2020-01-01', '2025-12-31', 'Стажер') AS vacan
 CREATE OR REPLACE FUNCTION hr.validate_position_grade() 
 RETURNS TRIGGER AS $$
 BEGIN 
-    IF NEW.grade IS NOT NULL AND NEW.grade NOT IN (SELECT grade FROM hr.grade_salary WHERE grade IS NOT NULL) THEN
+    IF NEW.grade NOT IN (SELECT grade FROM hr.grade_salary) THEN
         RAISE EXCEPTION 'Ошибка целостности: значение grade (%) отсутствует в справочнике hr.grade_salary', NEW.grade;
     END IF;
     RETURN NEW;
