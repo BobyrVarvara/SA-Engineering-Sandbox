@@ -157,7 +157,7 @@ WITH RECURSIVE org_tree AS (
     -- cтартовая часть: корневое подразделение (ID = 17)
     SELECT 
         *,
-        0 AS hierarchy_level
+        0 AS level
     FROM company_structure cs
     WHERE unit_id = 17
     
