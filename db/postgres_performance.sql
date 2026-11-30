@@ -82,7 +82,7 @@ FROM customer c
 LEFT JOIN rental r ON r.customer_id = c.customer_id
 LEFT JOIN inventory i ON i.inventory_id = r.inventory_id
 LEFT JOIN (
-    SELECT f.film_id
+    SELECT f.film_id, f.title, f.special_features 
     FROM film f
     WHERE f.special_features @> ARRAY['Behind the Scenes']
 ) ft ON ft.film_id = i.film_id
@@ -102,7 +102,7 @@ FROM customer c
 LEFT JOIN rental r ON r.customer_id = c.customer_id
 LEFT JOIN inventory i ON i.inventory_id = r.inventory_id
 LEFT JOIN (
-    SELECT f.film_id
+    SELECT f.film_id, f.title, f.special_features
     FROM film f
     WHERE f.special_features @> ARRAY['Behind the Scenes']
 ) ft ON ft.film_id = i.film_id
