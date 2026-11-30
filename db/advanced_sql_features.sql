@@ -221,9 +221,9 @@ BEGIN
         INSERT INTO hr.employee_salary_history (emp_id, salary_old, salary_new, difference)
         VALUES (
             NEW.emp_id, 
-            COALESCE(v_old_salary, 0), 
+            (SELECT(COALESCE(v_old_salary, 0))), 
             NEW.salary, 
-            NEW.salary - COALESCE(v_old_salary, 0)
+            NEW.salary -  (SELECT(COALESCE(v_old_salary, 0)))
         );
     ELSIF TG_OP = 'UPDATE' AND NEW.salary <> OLD.salary THEN
         INSERT INTO hr.employee_salary_history (emp_id, salary_old, salary_new, difference)
@@ -231,7 +231,7 @@ BEGIN
             NEW.emp_id, 
             OLD.salary, 
             NEW.salary, 
-            NEW.salary - OLD.salary
+            (NEW.salary - OLD.salary)
         );
     END IF;
     RETURN NEW;
