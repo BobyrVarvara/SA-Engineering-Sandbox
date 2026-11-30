@@ -64,13 +64,20 @@ ORDER BY p.customer_id, p.payment_date;
 -- Инструменты: FIRST_VALUE с обратной сортировкой внутри окна
 -- ============================================================================
 SELECT 
-    p.customer_id,
-    p.payment_id,
-    p.payment_date,
-    p.amount
-FROM (SELECT *, FIRST_VALUE(p.payment_id) OVER (PARTITION BY p.customer_id ORDER BY p.payment_date DESC)
-  FROM payment p)
-WHERE payment_id = first_value
+    sub.staff_id, 
+    sub.payment_day, 
+    sub.sum_amount, 
+    SUM(sub.sum_amount) OVER (PARTITION BY sub.staff_id ORDER BY sub.payment_day) AS running_sum
+FROM (
+    SELECT 
+        staff_id, 
+        DATE_TRUNC('day', payment_date)::DATE AS payment_day, 
+        SUM(amount) AS sum_amount
+    FROM payment 
+    WHERE payment_date >= '2005-08-01' AND payment_date < '2005-09-01'
+    GROUP BY DATE_TRUNC('day', payment_date)::DATE, staff_id
+) sub
+ORDER BY sub.staff_id, sub.payment_day;
 
 
 
