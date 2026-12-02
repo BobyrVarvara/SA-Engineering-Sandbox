@@ -95,8 +95,8 @@
 > * *Асинхронный контур (Event-Driven):* загрузка оригинала в `S3` → постановка задачи в `Task Queue` → нарезка чанков воркерами; отправка комментариев в `Social Events Queue` → фоновая AI-модерация (`Moderation Service`).
 
   <p align="left">
-    <a href="./architecture/img/components-flow.png" target="_blank">
-      <img src="./architecture/img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="90%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/components-flow.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="90%">
     </a>
   </p>
 
@@ -108,8 +108,8 @@
 * **Домен данных:** кластеры `PostgreSQL`, `Cassandra`, `Redis`, `Elasticsearch`, брокер `Kafka` и объектное хранилище `S3`.
 
   <p align="left">
-    <a href="./architecture/img/deployment.png" target="_blank">
-      <img src="./architecture/img/deployment.png" alt="Диаграмма развертывания" width="90%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/deployment.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/deployment.png" alt="Диаграмма развертывания" width="90%">
     </a>
   </p>
 
@@ -117,8 +117,8 @@
 Описывает сквозной сценарий от выбора файла пользователем в личном кабинете до смены статуса ролика на `Ready` и публикации в каталоге (включая обработку ошибок валидации и повторную загрузку).
 
   <p align="left">
-    <a href="./architecture/img/process-bpmn.png" target="_blank">
-      <img src="./architecture/img/process-bpmn.png" alt="BPMN-диаграмма процесса загрузки видео" width="90%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/process-bpmn.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/process-bpmn.png" alt="BPMN-диаграмма процесса загрузки видео" width="90%">
     </a>
   </p>
 
