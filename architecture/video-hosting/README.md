@@ -127,7 +127,7 @@
 Детализирует пошаговый обмен сообщениями между клиентом, `API Gateway`, микросервисами, брокером `Kafka` и хранилищами данных во времени (порядок синхронных вызовов, асинхронных событий и возврата ответов).
 
   <p align="left">
-    <a href="./architecture/img/sequence-interaction.png" target="_blank">
-      <img src="./diagrams/img/sequence-interaction.png" alt="Диаграмма последовательности взаимодействия" width="90%">
+    <a href="./architecture/img/sequence.png" target="_blank">
+      <img src="./diagrams/img/sequence.png" alt="Диаграмма последовательности взаимодействия" width="90%">
     </a>
   </p>
