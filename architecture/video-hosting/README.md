@@ -95,8 +95,8 @@
 > * *Асинхронный контур (Event-Driven):* загрузка оригинала в `S3` → постановка задачи в `Task Queue` → нарезка чанков воркерами; отправка комментариев в `Social Events Queue` → фоновая AI-модерация (`Moderation Service`).
 
   <p align="left">
-    <a href="./diagrams/img/components-flow.png" target="_blank">
-      <img src="./diagrams/img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="90%">
+    <a href="./architecture/img/components-flow.png" target="_blank">
+      <img src="./architecture/img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="90%">
     </a>
   </p>
 
@@ -108,8 +108,8 @@
 * **Домен данных:** кластеры `PostgreSQL`, `Cassandra`, `Redis`, `Elasticsearch`, брокер `Kafka` и объектное хранилище `S3`.
 
   <p align="left">
-    <a href="./diagrams/img/deployment.png" target="_blank">
-      <img src="./diagrams/img/deployment.png" alt="Диаграмма развертывания" width="90%">
+    <a href="./architecture/img/deployment.png" target="_blank">
+      <img src="./architecture/img/deployment.png" alt="Диаграмма развертывания" width="90%">
     </a>
   </p>
 
@@ -117,8 +117,8 @@
 Описывает сквозной сценарий от выбора файла пользователем в личном кабинете до смены статуса ролика на `Ready` и публикации в каталоге (включая обработку ошибок валидации и повторную загрузку).
 
   <p align="left">
-    <a href="./diagrams/img/process-bpmn.png" target="_blank">
-      <img src="./diagrams/img/process-bpmn.png" alt="BPMN-диаграмма процесса загрузки видео" width="90%">
+    <a href="./architecture/img/process-bpmn.png" target="_blank">
+      <img src="./architecture/img/process-bpmn.png" alt="BPMN-диаграмма процесса загрузки видео" width="90%">
     </a>
   </p>
 
@@ -127,7 +127,7 @@
 Детализирует пошаговый обмен сообщениями между клиентом, `API Gateway`, микросервисами, брокером `Kafka` и хранилищами данных во времени (порядок синхронных вызовов, асинхронных событий и возврата ответов).
 
   <p align="left">
-    <a href="./diagrams/img/sequence-interaction.png" target="_blank">
+    <a href="./architecture/img/sequence-interaction.png" target="_blank">
       <img src="./diagrams/img/sequence-interaction.png" alt="Диаграмма последовательности взаимодействия" width="90%">
     </a>
   </p>
