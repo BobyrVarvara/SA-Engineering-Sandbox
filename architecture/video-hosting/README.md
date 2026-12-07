@@ -159,10 +159,13 @@
 
 * **4.3.1. Управление видео со стороны владельца:** загрузка ролика (включая авторизацию, проверку формата и обработку ошибок), редактирование метаданных, просмотр статистики и удаление видео.
 
+**Управление видеоконтентом со стороны владельца (основной процесс)**
 ![Управление видеоконтентом со стороны владельца (основной процесс)](https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-main.png)
 
+**Декомпозиция подпроцесса «Авторизация владельца видео»**
 ![Декомпозиция подпроцесса «Авторизация владельца видео»](https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-auth.png)
 
+**Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»**
 ![Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»](https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png)
 
 
