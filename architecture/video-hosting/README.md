@@ -180,16 +180,16 @@
   </p>
 
   <p align="left">    
-    <a href=" https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-auth.png " target="_blank">
-      <img src=" https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-auth.png " alt="Декомпозиция подпроцесса «Авторизация владельца видео»" width="90%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-auth.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-auth.png" alt="Декомпозиция подпроцесса «Авторизация владельца видео»" width="90%">
     </a>
     <br>
   </p>
 
 
   <p align="left">    
-    <a href=" https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png " target="_blank">
-      <img src=" https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png " alt="Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»" width="100%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png" alt="Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»" width="100%">
     </a>
     <br>
   </p>
