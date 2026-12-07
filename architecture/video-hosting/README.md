@@ -160,8 +160,23 @@
 * **4.3.1. Управление видео со стороны владельца:** загрузка ролика (включая авторизацию, проверку формата и обработку ошибок), редактирование метаданных, просмотр статистики и удаление видео.
   
    <p align="left">
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/process-bpmn.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/process-bpmn.png" alt="BPMN-диаграмма процесса загрузки видео" width="90%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/96e99ce36a7086d003127ae77859c072990a76ae/architecture/img/bpmn-owner-main.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/process-bpmn.png" alt="Управление видеоконтентом со стороны владельца (основной процесс)" width="90%">
+    </a>
+  </p>
+
+
+     <p align="left">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/96e99ce36a7086d003127ae77859c072990a76ae/architecture/img/bpmn-owner-auth.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/process-bpmn.png" alt="Декомпозиция подпроцесса «Авторизация владельца видео»" width="90%">
+    </a>
+  </p>
+
+
+
+     <p align="left">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/96e99ce36a7086d003127ae77859c072990a76ae/architecture/img/bpmn-owner-upload.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/process-bpmn.png" alt="Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»" width="90%">
     </a>
   </p>
 
