@@ -169,6 +169,31 @@
 ![Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»](https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png)
 
 
+
+
+
+    <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-main.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-main.png" alt="Управление видеоконтентом со стороны владельца (основной процесс)" width="100%">
+    </a>
+    <br>
+  </p>
+
+    <p align="left">    
+    <a href=" https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-auth.png " target="_blank">
+      <img src=" https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-auth.png " alt="Декомпозиция подпроцесса «Авторизация владельца видео»" width="90%">
+    </a>
+    <br>
+  </p>
+
+
+    <p align="left">    
+    <a href=" https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png " target="_blank">
+      <img src=" https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png " alt="Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»" width="100%">
+    </a>
+    <br>
+  </p>
+
 * **4.3.2. Взаимодействие со стороны зрителя:** открытие страницы, параллельная загрузка метаданных и видеопотока через CDN, постановка лайка и отправка комментария с фоновой AI-модерацией.
  
   **вставить картинку после построения**
