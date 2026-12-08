@@ -155,50 +155,48 @@
   </p>
 
 ### 4.3. Бизнес-процессы (BPMN)
-Схемы описывают логику работы системы с точки зрения двух главных ролей — автора контента и зрителя:
 
-* **4.3.1. Авторизация пользователя:**
+Авторизация вынесена в общий переиспользуемый подпроцесс: на видеохостинге нет отдельных аккаунтов зрителя и автора, поэтому логика входа одна и та же.
 
-  <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-user-auth.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-user-auth.png" alt="Авторизация пользователя" width="70%">
-    </a>
-    <br>
-  </p>
+#### 4.3.1. Общий подпроцесс: авторизация пользователя
+Вход через OAuth (`VK ID` / `Google`) или по логину и паролю, защита от перебора через `Redis`, проверка `2FA` и выпуск `JWT` (`Access` + `Refresh`).
 
-* **4.3.1. Управление видео со стороны владельца:** загрузка ролика (включая авторизацию, проверку формата и обработку ошибок), редактирование метаданных, просмотр статистики и удаление видео.
+<p align="left">
+  <a href="https://github.com" target="_blank">
+    <img src="https://github.com" alt="Авторизация пользователя" width="85%">
+  </a>
+</p>
 
-<details>
-<summary><b> Управление видеоконтентом со стороны владельца (основной процесс) </b></summary>
-   
-  <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/b30bdf12df61129f7d05ba7bd3d0ba5cd18d6b7c/architecture/img/bpmn-owner-main.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/b30bdf12df61129f7d05ba7bd3d0ba5cd18d6b7c/architecture/img/bpmn-owner-main.png" alt="Управление видеоконтентом со стороны владельца (основной процесс)" width="100%">
-    </a>
-    <br>
-  </p>
-</details>
+#### 4.3.2. Управление видео со стороны владельца
+Загрузка ролика, редактирование метаданных, просмотр статистики и удаление видео. Фоновое транскодирование и автопроверка запускаются параллельно, а при отклонении файла или блокировке автор может выбрать другой ролик или завершить попытку.
 
+<p align="left">
+  <a href="https://github.com" target="_blank">
+    <img src="https://github.com" alt="Управление видеоконтентом со стороны владельца (основной процесс)" width="100%">
+  </a>
+</p>
 
 <details>
-<summary><b> Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг» </b></summary>
- 
-  <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-upload.png" alt="Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»" width="70%">
-    </a>
-    <br>
-  </p>
+<summary><b>Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»</b></summary>
+<br>
+
+Выбор файла на устройстве, опциональное заполнение названия и описания, настройка доступа и проверка перед отправкой.
+
+<p align="left">
+  <a href="https://github.com" target="_blank">
+    <img src="https://github.com" alt="Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»" width="80%">
+  </a>
+</p>
 </details>
 
-* **4.3.2. Взаимодействие со стороны зрителя:** открытие страницы, параллельная загрузка метаданных и видеопотока через CDN, постановка лайка и отправка комментария с фоновой AI-модерацией.
- 
-  <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-viewer-main.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-viewer-main.png" alt="Взаимодействие со стороны зрителя" width="100%">
-    </a>
-    <br>
-  </p>
+#### 4.3.3. Взаимодействие со стороны зрителя
+Открытие страницы, параллельная загрузка видеопотока через `CDN` и метаданных, лайки и комментарии. Для лайка и комментария статус входа проверяется отдельно; при отказе или прохождении AI-модерации ветки сходятся без зависаний.
+
+<p align="left">
+  <a href="https://github.com" target="_blank">
+    <img src="https://github.com" alt="Взаимодействие со стороны зрителя" width="100%">
+  </a>
+</p>
 
 
 ### 4.4. Диаграмма последовательности (Sequence Diagram)
