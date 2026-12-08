@@ -137,8 +137,8 @@
 * **Фоновый асинхронный контур:** сохранение оригинала в `S3` → задача в `Task Queue` → нарезка чанков воркерами; отправка комментариев в `Social Events Queue` → фоновая AI-модерация (`Moderation Service`).
 
  <p align="left">
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/components-flow.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="90%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/715be5765452fbab91e502336cd2e6db54a6f1ed/architecture/img/components-flow.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/715be5765452fbab91e502336cd2e6db54a6f1ed/architecture/img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="65%">
     </a>
   </p>
 
