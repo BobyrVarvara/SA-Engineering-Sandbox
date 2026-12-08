@@ -142,7 +142,7 @@
     </a>
   </p>
 
-### 4.2. Диаграмма развёртывания (Deployment Diagram)
+### 4.2. Диаграмма развёртывания
 Показывает, как сервисы разнесены по контурам, чтобы сбой или всплеск нагрузки не клал всю платформу:
 * **Внешние сервисы:** `CDN Edge` снимает видео-трафик, `AWS S3` хранит исходники и сегменты, а `OAuth` и `SMS / Email` вынесены наружу.
 * **Входной контур (`Ingress / API Gateway`):** 2+ реплики принимают `HTTPS`, проверяют маршруты и распределяют запросы.
@@ -151,8 +151,8 @@
 
 
  <p align="left">
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/deployment.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/963adc280ce421c9caa0ceb0f69eddfd0846b7ed/architecture/img/deployment.png" alt="Диаграмма развертывания" width="90%">
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/14ba3939fdabd81f0467bc5d1fe205e5172d5990/architecture/img/deployment.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/14ba3939fdabd81f0467bc5d1fe205e5172d5990/architecture/img/deployment.png" alt="Диаграмма развертывания" width="90%">
     </a>
   </p>
 
