@@ -157,6 +157,16 @@
 ### 4.3. Бизнес-процессы (BPMN)
 Схемы описывают логику работы системы с точки зрения двух главных ролей — автора контента и зрителя:
 
+* **4.3.1. Авторизация пользователя:**
+
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-user-auth.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-user-auth.pngg" alt="**Управление видеоконтентом со стороны владельца (основной процесс)**" width="70%">
+    </a>
+    <br>
+  </p>
+</details>
+
 * **4.3.1. Управление видео со стороны владельца:** загрузка ролика (включая авторизацию, проверку формата и обработку ошибок), редактирование метаданных, просмотр статистики и удаление видео.
 
 <details>
@@ -172,17 +182,6 @@
 
 
 <details>
-<summary><b> Декомпозиция подпроцесса «Авторизация владельца видео» </b></summary>
- 
-  <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-auth.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/23c4151e37ac5ccc546b9b423f843ab61d70aadc/architecture/img/bpmn-owner-auth.png" alt="Декомпозиция подпроцесса «Авторизация владельца видео»" width="100%">
-    </a>
-    <br>
-  </p>
-</details>
-
-<details>
 <summary><b> Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг» </b></summary>
  
   <p align="left">    
@@ -194,8 +193,17 @@
 </details>
 
 * **4.3.2. Взаимодействие со стороны зрителя:** открытие страницы, параллельная загрузка метаданных и видеопотока через CDN, постановка лайка и отправка комментария с фоновой AI-модерацией.
+
+
+
  
-  **вставить картинку после построения**
+  <p align="left">    
+    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-viewer-main.png" target="_blank">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-viewer-main.png" alt="Взаимодействие со стороны зрителя" width="100%">
+    </a>
+    <br>
+  </p>
+</details>
 
 ### 4.4. Диаграмма последовательности (Sequence Diagram)
 Пошагово показывает порядок вызовов во времени: от загрузки файла в `S3` и постановки задачи в `Kafka` до уведомления пользователя о готовности ролика и старта просмотра.
