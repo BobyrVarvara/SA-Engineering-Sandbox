@@ -161,7 +161,7 @@
 
   <p align="left">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-user-auth.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-user-auth.pngg" alt="Авторизация пользователя" width="70%">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/f6c394f67304df6ab58d45912856128ecd526a6e/architecture/img/bpmn-user-auth.png" alt="Авторизация пользователя" width="70%">
     </a>
     <br>
   </p>
