@@ -138,7 +138,7 @@
 
  <p align="left">
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/715be5765452fbab91e502336cd2e6db54a6f1ed/architecture/img/components-flow.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/715be5765452fbab91e502336cd2e6db54a6f1ed/architecture/img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="65%">
+      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/715be5765452fbab91e502336cd2e6db54a6f1ed/architecture/img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="95%">
     </a>
   </p>
 
