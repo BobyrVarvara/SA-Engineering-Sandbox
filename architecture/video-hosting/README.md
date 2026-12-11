@@ -205,7 +205,7 @@
 Пошагово показывает порядок вызовов во времени: от загрузки файла в `S3` и постановки задачи в `Kafka` до уведомления пользователя о готовности ролика и старта просмотра.
 
  <p align="left">
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/0a9a6ba10f4fefb63628dfc7218ec6dd8650d0cc/architecture/img/sequence.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/0a9a6ba10f4fefb63628dfc7218ec6dd8650d0cc/architecture/img/sequence.png" alt="Диаграмма последовательности взаимодействия" width="90%">
+    <a href="./img/sequence.png" target="_blank">
+      <img src="./img/sequence.png" alt="Диаграмма последовательности взаимодействия" width="90%">
     </a>
   </p>
