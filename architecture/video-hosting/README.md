@@ -137,8 +137,8 @@
 * **Фоновый асинхронный контур:** сохранение оригинала в `S3` → задача в `Task Queue` → нарезка чанков воркерами; отправка комментариев в `Social Events Queue` → фоновая AI-модерация (`Moderation Service`).
 
  <p align="left">
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/715be5765452fbab91e502336cd2e6db54a6f1ed/architecture/img/components-flow.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/715be5765452fbab91e502336cd2e6db54a6f1ed/architecture/img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="95%">
+    <a href="./img/components-flow.png" target="_blank">
+      <img src="./img/components-flow.png" alt="Диаграмма компонентов и потоков данных" width="95%">
     </a>
   </p>
 
@@ -151,8 +151,8 @@
 
 
  <p align="left">
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/14ba3939fdabd81f0467bc5d1fe205e5172d5990/architecture/img/deployment.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/14ba3939fdabd81f0467bc5d1fe205e5172d5990/architecture/img/deployment.png" alt="Диаграмма развертывания" width="90%">
+    <a href="./img/deployment.png" target="_blank">
+      <img src="./img/deployment.png" alt="Диаграмма развертывания" width="90%">
     </a>
   </p>
 
@@ -164,8 +164,8 @@
 Вход через OAuth (`VK ID` / `Google`) или по логину и паролю, защита от перебора через `Redis`, проверка `2FA` и выпуск `JWT` (`Access` + `Refresh`).
 
 <p align="left">
-  <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/6cdafdf9e74c3c4674a8e40647c10d23286a792f/architecture/img/bpmn-user-auth.png" target="_blank">
-    <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/6cdafdf9e74c3c4674a8e40647c10d23286a792f/architecture/img/bpmn-user-auth.png" alt="Авторизация пользователя" width="85%">
+  <a href="./img/bpmn-user-auth.png" target="_blank">
+    <img src="./img/bpmn-user-auth.png" alt="Авторизация пользователя" width="85%">
   </a>
 </p>
 
@@ -173,8 +173,8 @@
 Загрузка ролика, редактирование метаданных, просмотр статистики и удаление видео. Фоновое транскодирование и автопроверка запускаются параллельно, а при отклонении файла или блокировке автор может выбрать другой ролик или завершить попытку.
 
 <p align="left">
-  <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/6cdafdf9e74c3c4674a8e40647c10d23286a792f/architecture/img/bpmn-owner-main.png" target="_blank">
-    <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/6cdafdf9e74c3c4674a8e40647c10d23286a792f/architecture/img/bpmn-owner-main.png" alt="Управление видеоконтентом со стороны владельца (основной процесс)" width="100%">
+  <a href="./img/bpmn-owner-main.png" target="_blank">
+    <img src="./img/bpmn-owner-main.png" alt="Управление видеоконтентом со стороны владельца (основной процесс)" width="100%">
   </a>
 </p>
 
@@ -185,8 +185,8 @@
 Выбор файла на устройстве, опциональное заполнение названия и описания, настройка доступа и проверка перед отправкой.
 
 <p align="left">
-  <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/6cdafdf9e74c3c4674a8e40647c10d23286a792f/architecture/img/bpmn-owner-upload.png" target="_blank">
-    <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/6cdafdf9e74c3c4674a8e40647c10d23286a792f/architecture/img/bpmn-owner-upload.png" alt="Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»" width="80%">
+  <a href="./img/bpmn-owner-upload.png" target="_blank">
+    <img src="./img/bpmn-owner-upload.png" alt="Декомпозиция подпроцесса «Подготовка и отправка видео на хостинг»" width="80%">
   </a>
 </p>
 </details>
@@ -195,8 +195,8 @@
 Открытие страницы, параллельная загрузка видеопотока через `CDN` и метаданных, лайки и комментарии. Для лайка и комментария статус входа проверяется отдельно; при отказе или прохождении AI-модерации ветки сходятся без зависаний.
 
 <p align="left">
-  <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/6cdafdf9e74c3c4674a8e40647c10d23286a792f/architecture/img/bpmn-viewer-main.png" target="_blank">
-    <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/6cdafdf9e74c3c4674a8e40647c10d23286a792f/architecture/img/bpmn-viewer-main.png" alt="Взаимодействие со стороны зрителя" width="100%">
+  <a href="./img/bpmn-viewer-main.png" target="_blank">
+    <img src="./img/bpmn-viewer-main.png" alt="Взаимодействие со стороны зрителя" width="100%">
   </a>
 </p>
 
