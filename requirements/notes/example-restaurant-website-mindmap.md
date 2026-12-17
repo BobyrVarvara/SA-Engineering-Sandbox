@@ -1,11 +1,15 @@
-# Пример MindMap
-  
-  <p align="center">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a5f4f7a0b9174ecc3510535aebc9c9a1ded50077/requirements/img/mindmap-example.jpg" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a5f4f7a0b9174ecc3510535aebc9c9a1ded50077/requirements/img/mindmap-example.jpg" alt="Пример MindMap в Miro" width="100%">
-    </a>
-    <br><br>
-    <a href="https://miro.com/app/board/uXjVNLL_WNs=/?moveToWidget=3458764686191355110&cot=14"_blank"><b>Открыть этот фрейм в Miro</b></a>
-    <br>
-  </p>
+# Декомпозиция предметной области (MindMap) в Miro
+
+**Направление:** Системный анализ и структурирование знаний  
+**Инструмент:** Miro  
+
+**Контекст и задача:** Спроектировала структуру предметной области в виде интеллект-карты (MindMap) с разбивкой на границы системы, стейкхолдеров, бизнес-процессы, сущности данных, интеграции и нефункциональные ограничения. Карта используется как стартовый каркас для декомпозиции требований перед написанием ТЗ.
+
+---
+
+<p align="center">
+  <a href="../img/mindmap-example.jpg" target="_blank">
+    <img src="../img/mindmap-example.jpg" alt="Пример MindMap в Miro" width="100%">
+  </a>
+</p>
 
