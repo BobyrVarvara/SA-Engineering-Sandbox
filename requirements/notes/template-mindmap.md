@@ -11,9 +11,9 @@
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/afd574f0a335a642c39536afe92870ee46435a43/requirements/img/mindmap-template.jpg" target="_blank">
       <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/afd574f0a335a642c39536afe92870ee46435a43/requirements/img/mindmap-template.jpg" alt="Шаблон MindMap в Miro" width="100%">
     </a>
-    <br><br>
     
-    <br>
+    
+    
   </p>
 
 
