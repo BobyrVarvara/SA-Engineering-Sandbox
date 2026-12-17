@@ -1,6 +1,8 @@
-### 💡 Классификация требований (по Вигерсу)
+# 💡 Классификация требований по Карлу Вигерсу
 
-Шпаргалка для систематизации и валидации требований
+> Рабочая шпаргалка для систематизации и валидации требований: разбор бизнес-, пользовательских, функциональных, системных и нефункциональных требований с примерами и метриками.
+
+---
 
 
 <details>
@@ -100,7 +102,7 @@
 * **Требования к проекту:** Рамки самого процесса разработки (Сроки, методология Scrum, CI/CD пайплайны, лимиты бюджета).
 </details>
 
-#### Краткая матрица
+## Краткая матрица
 
 | Тип | Фокус | Метрика / Критерий | Кто отвечает |
 | :--- | :--- | :--- | :--- |
@@ -112,10 +114,10 @@
 
 
 
-  <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/4f23dca17b15253f9ec75c0898383bceed31983e/requirements/img/requirements-vigers.jpg" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/4f23dca17b15253f9ec75c0898383bceed31983e/requirements/img/requirements-vigers.jpg" alt="Классификация по Вигерсу" width="1800">
-    </a>
-    <br>
-  </p>
+<p align="left">
+  <a href="../img/requirements-vigers.jpg" target="_blank">
+    <img src="../img/requirements-vigers.jpg" alt="Классификация по Вигерсу" width="100%">
+  </a>
+</p>
+
 
