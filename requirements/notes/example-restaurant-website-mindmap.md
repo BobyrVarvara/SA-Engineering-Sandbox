@@ -1,4 +1,4 @@
-### Пример MindMap
+# Пример MindMap
   
   <p align="center">    
     <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/a5f4f7a0b9174ecc3510535aebc9c9a1ded50077/requirements/img/mindmap-example.jpg" target="_blank">
