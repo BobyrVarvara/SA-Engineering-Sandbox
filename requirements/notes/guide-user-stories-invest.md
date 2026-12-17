@@ -1,4 +1,4 @@
-# 💡 User Stories, INVEST, Критерии приёмки и MoSCoW
+# User Stories, INVEST, Критерии приёмки и MoSCoW
 
 > Рабочая шпаргалка по работе с требованиями в Agile: структура User Story, проверка по критериям INVEST, написание Acceptance Criteria, оценка сложности в Story Points и приоритизация по MoSCoW.
 
