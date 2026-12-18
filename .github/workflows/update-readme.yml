@@ -1,0 +1,41 @@
+name: Auto Build Sandbox Documentation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'requirements/**'
+      - 'diagrams/**'
+      - 'architecture/**'
+      - 'api/**'
+      - 'db/**'
+      - 'python/**'
+      - 'git/**'
+      - '.github/scripts/build_docs.py'
+  workflow_dispatch:
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run documentation builder
+        run: python .github/scripts/build_docs.py
+
+      - name: Commit and Push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
+          if ! git diff --exit-code README.md requirements/README.md diagrams/README.md api/README.md db/README.md python/README.md git/README.md; then
+            git add README.md requirements/README.md diagrams/README.md api/README.md db/README.md python/README.md git/README.md
+            git commit -m "docs: auto update READMEs and stats [skip ci]"
+            git push
+          fi
