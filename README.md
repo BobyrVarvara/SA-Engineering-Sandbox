@@ -2292,7 +2292,7 @@ deactivate App
 </details>
 <!-- END_REQ_GUIDES_SPOILERS -->
 
-📄 [Открыть исходный файл](./requirements/README.md)
+📁 [Перейти в раздел целиком](./requirements/README.md)
 </details>
 
 <details>
@@ -2781,7 +2781,7 @@ deactivate user
 </details>
 <!-- END_DIAGRAMS_SPOILERS -->
 
-📄 [Открыть исходный файл](./diagrams/README.md)
+📁 [Перейти в раздел целиком](./diagrams/README.md)
 </details>
 
 <details>
@@ -2994,7 +2994,7 @@ deactivate user
     </a>
   </p>
 
-📄 [Открыть исходный файл](./architecture/video-hosting/README.md)
+📁 [Перейти в раздел целиком](./architecture/video-hosting/README.md)
 </details>
 
 <details>
@@ -5395,7 +5395,7 @@ pm.test("Pagination testing", function () {
 </details>
 <!-- END_API_SPOILERS -->
 
-📄 [Открыть исходный файл](./api/README.md)
+📁 [Перейти в раздел целиком](./api/README.md)
 </details>
 
 <details>
@@ -6657,7 +6657,7 @@ $$ LANGUAGE plpgsql;
 </details>
 <!-- END_DB_GUIDES_SPOILERS -->
 
-📄 [Открыть исходный файл](./db/README.md)
+📁 [Перейти в раздел целиком](./db/README.md)
 </details>
 
 <details>
@@ -7560,7 +7560,7 @@ df.loc[df['traffic_source'].isin(['paid', 'email']) & (df['region'] == 'Russia')
 </details>
 <!-- END_PYTHON_GUIDES_SPOILERS -->
 
-📄 [Открыть исходный файл](./python/README.md)
+📁 [Перейти в раздел целиком](./python/README.md)
 </details>
 
 <details>
@@ -7909,6 +7909,6 @@ private/todo.md    # Игнорировать конкретный файл вн
 </details>
 <!-- END_GIT_GUIDES_SPOILERS -->
 
-📄 [Открыть исходный файл](./git/README.md)
+📁 [Перейти в раздел целиком](./git/README.md)
 </details>
 <!-- END_SANDBOX_SECTIONS -->
