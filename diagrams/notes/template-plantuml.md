@@ -1,7 +1,14 @@
-### Шаблон: Диаграмма вариантов использования (Use Case Diagram)
+# Шаблоны и шпаргалка по PlantUML
+
+Собрала рабочие шаблоны PlantUML-кода и визуальные примеры для быстрого построения диаграмм вариантов использования (Use Case), активности (Activity) и последовательности (Sequence).
+
+---
+
+## Шаблон: Диаграмма вариантов использования (Use Case Diagram)
 
 <details>
-<summary><b>plantuml</b></summary>
+<summary><b>Посмотреть код PlantUML и пример диаграммы</b></summary>
+<br>
 
 ```plantuml
 @startuml
@@ -57,22 +64,23 @@ admin -- UC_Auth
 UC_Pay --> payment_sys
 
 @enduml
-
 ```
 
-  <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/25d1d35b932acd87ab570c2bc6c3454cbb29771c/diagrams/img/puml-usecase-template.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/25d1d35b932acd87ab570c2bc6c3454cbb29771c/diagrams/img/puml-usecase-template.png"  width="80%">
-    </a>
-    <br>
-  </p>
-  
+<p align="left">
+  <a href="./../img/puml-usecase-template.png" target="_blank">
+    <img src="./../img/puml-usecase-template.png" alt="Шаблон Use Case диаграммы" width="80%">
+  </a>
+</p>
+
 </details>
 
-### Шаблон: Диаграмма активности (Activity Diagram) 
+---
+
+## Шаблон: Диаграмма активности (Activity Diagram)
 
 <details>
-<summary><b>plantuml</b></summary>
+<summary><b>Посмотреть код PlantUML и пример диаграммы</b></summary>
+<br>
 
 ```plantuml
 @startuml
@@ -115,132 +123,101 @@ repeat while (Статус не финальный?) is (да)
 stop
 
 @enduml
-  
 ```
-  <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-activity-template.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-activity-template.png"  width="80%">
-    </a>
-    <br>
-  </p>
-  
+
+<p align="left">
+  <a href="./../img/puml-activity-template.png" target="_blank">
+    <img src="./../img/puml-activity-template.png" alt="Шаблон Activity диаграммы" width="80%">
+  </a>
+</p>
+
 </details>
 
-### Шаблон: Диаграмма последовательности (Sequence Diagram) 
+---
+
+## Шаблон: Диаграмма последовательности (Sequence Diagram)
 
 <details>
-<summary><b>Шпаргалки по базовому синтаксису и упрощенный алгоритм </b></summary>
+<summary><b>Шпаргалка по синтаксису и алгоритм построения</b></summary>
+<br>
 
-* Начало и окончание процесса
-  - @startuml
-  - ...
-  - @enduml
-* Элементы  и алиасы
-  - actor  "..." as ...
-  - participant "..." as ...
-  - database "..." as ...
-  - queue "..." as ...
-* Контур
-  - box
-  - ...
-  - end box
-* Движение
-  - -> синхронный запрос
-  - ->> асинхронный запрос
-  - --> ответ
-* Линии активности
-  > прописывается после появление в скрипте участника, например user->ui. следующие строки будут:  <br>
-  > activate **user**  <br>
-  > activate **ui**  <br>
-  > закроется линия активности, соответственно, в обратном порядке  <br>
-  > deactivate **ui**  <br>
-  > deactivate **user**  <br>
-  - activate ...
-  - ...
-  - deactivate ...
-* Цвета
-  - #LightGreen
-  - #Gold
-  - #LightBlue
-  - #LightCoral
-  - и т.д.
-* Фрейм  ветвление (alt/else)
-  - alt *ветка1*
-  - ....
-  - else *ветка2*
-  - ...
-  - end alt
-    
-  > Напр., <br>
-  > alt #LightBlue Авторизация успешна <br>
-  > auth-->ui: данные прошли проверку <br>
-  > ui --> user: авторизация пройдена <br>
-  > else #LightPink Авторизация неуспешна <br>
-  > auth-->ui: данные не прошли проверку <br>
-  > deactivate auth <br>
-  > ui --> user: авторизация не пройдена <br>
-  > deactivate ui <br>
-  > deactivate user <br>
-  > end alt <br>
-* Фрейм параллельные запросы (par)
-  > когда 2а запроса идут параллельно 
-  - par
-  - ...
-  - end par
-    
-  > Напр., <br>
-  > par <br>
-  > activate ctl <br>
-  > ctl -> ctldb: select запрос на поиск товара <br>
-  > activate ctldb <br>
-  > ctl -> ctldb: select запрос на поиск другого товара <br>
-  > end par <br>
-* Фрейм опциональный (opt)
-  > выполняется опционально при выполнении условия (указывать условие)
-  - opt ...
-  - ...
-  - end opt
-  > Напр., <br>
-  > opt x=5 <br>
-  > user -> ui: оформение заказа <br>
-  > activate user <br>
-  > activate ui <br>
-  > end opt  <br>
-* Фрейм цикл (loop) повторение какого-либо запроса согласно требованиям (например, ежедневно в 15:00 мск)
-  - loop ...
-  - ...
-  - end loop
-  > Напр., <br>
-  > loop каждый день в 15.00 <br>
-  > ord -> orddb: insert запрос на создание объекта <br>
-  > activate orddb <br>
-  > end loop <br>
-* Автонумерация 
-  - autonumber 1
-  - или
-  - autonumber 1.1
-  
+* **Начало и окончание процесса:**
+  * `@startuml` ... `@enduml`
+* **Элементы и алиасы:**
+  * `actor "..." as ...`
+  * `participant "..." as ...`
+  * `database "..." as ...`
+  * `queue "..." as ...`
+* **Контур (группировка сервисов):**
+  * `box "Название" #LightBlue` ... `end box`
+* **Стрелки (запросы и ответы):**
+  * `->` — синхронный запрос
+  * `->>` — асинхронный запрос
+  * `-->` — ответ
+* **Линии активности (`activate` / `deactivate`):**
+  Прописываются сразу после появления участника в сценарии (например, `user -> ui`), а закрываются в обратном порядке:
+  ```plantuml
+  activate user
+  activate ui
+  ...
+  deactivate ui
+  deactivate user
+  ```
+* **Цвета контуров и фреймов:** `#LightGreen`, `#Gold`, `#LightBlue`, `#LightCoral`, `#LightPink`, `#LightYellow`, `#LightGray`.
+* **Фрейм ветвления (`alt` / `else`):**
+  ```plantuml
+  alt #LightBlue Авторизация успешна
+    auth --> ui: данные прошли проверку
+    ui --> user: авторизация пройдена
+  else #LightPink Авторизация неуспешна
+    auth --> ui: данные не прошли проверку
+    deactivate auth
+    ui --> user: авторизация не пройдена
+    deactivate ui
+    deactivate user
+  end alt
+  ```
+* **Фрейм параллельных запросов (`par`):**
+  ```plantuml
+  par
+    activate ctl
+    ctl -> ctldb: select запрос на поиск товара
+    activate ctldb
+  else
+    ctl -> ctldb: select запрос на поиск другого товара
+  end par
+  ```
+* **Фрейм опционального действия (`opt`):**
+  ```plantuml
+  opt x = 5
+    user -> ui: оформление заказа
+    activate user
+    activate ui
+  end opt
+  ```
+* **Фрейм цикла (`loop`):**
+  ```plantuml
+  loop каждый день в 15:00
+    ord -> orddb: insert запрос на создание объекта
+    activate orddb
+  end loop
+  ```
+* **Автонумерация шагов:** `autonumber 1` или `autonumber 1.1`
 
-Стандартно трехзвенная архитектура:
-* UI
-* Сервер
-* БД
-
-  
-Алгоритм:
-1. Задать начало и окончание процесса
-2. Завести участников и алиасы
-3. Создать контур (необязательно), можно назначить цвета
-4. Внести направление запросов и ответов
-5. Внести линии активности
-6. Описать как удачный сценарий так и альтернативный
-7. Задать автонумерацию (если на каждый блок, то 1.1., 2.1 и т.д.)
-   
+### Базовый алгоритм построения
+1. Задать начало и окончание схемы (`@startuml` / `@enduml`).
+2. Описать участников по слоям трёхзвенной архитектуры (UI → Сервер / API → БД) и задать им короткие алиасы.
+3. При необходимости объединить участников в цветовые контуры (`box`).
+4. Описать направление запросов и ответов между участниками.
+5. Добавить линии активности (`activate` / `deactivate`).
+6. Описать основной (успешный) и альтернативные сценарии (`alt` / `else`).
+7. Включить автонумерацию (`autonumber 1.1`).
 
 </details>
 
 <details>
-<summary><b>plantuml</b></summary>
+<summary><b>Посмотреть код PlantUML и пример диаграммы</b></summary>
+<br>
 
 ```plantuml
 @startuml
@@ -281,7 +258,7 @@ activate db1
 db1 --> api1 : Результат запроса
 deactivate db1
 
-' --- Шпаргалка по фреймам  ---
+' --- Шпаргалка по фреймам ---
 
 ' 1. Ветвление (if / else)
 alt Успешный сценарий
@@ -319,12 +296,10 @@ deactivate user
 @enduml
 ```
 
-  <p align="left">    
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-sequence-template.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/88426d4a89b71c2e7ffd49e354ac984654b01c20/diagrams/img/puml-sequence-template.png"  width="95%">
-    </a>
-    <br>
-  </p>
-  
-</details>
+<p align="left">
+  <a href="./../img/puml-sequence-template.png" target="_blank">
+    <img src="./../img/puml-sequence-template.png" alt="Шаблон Sequence диаграммы" width="95%">
+  </a>
+</p>
 
+</details>
