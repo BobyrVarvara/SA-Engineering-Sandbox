@@ -239,7 +239,7 @@ def update_root_readme() -> None:
         ("git/README.md", "🐙 7. Git, Markdown и контроль версий (Шпаргалки)", "git"),
     ]
 
-        rendered_sections = [
+    rendered_sections = [
         render_spoiler(path, title, root_prefix=prefix, large_summary=True)
         for path, title, prefix in sections
     ]
@@ -248,6 +248,7 @@ def update_root_readme() -> None:
     content = replace_block(content, "STATS_TABLE", build_stats_table())
     content = replace_block(content, "SANDBOX_SECTIONS", "\n\n".join(rendered_sections))
     readme_path.write_text(content, encoding="utf-8")
+
 
 
 if __name__ == "__main__":
