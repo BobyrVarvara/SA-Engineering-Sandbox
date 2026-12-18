@@ -34,12 +34,12 @@ def build_stats_table() -> str:
     lines = [
         "| Направление | Что внутри | Количество |",
         "| :--- | :--- | :---: |",
-        f"| **Требования и продуктовый анализ** | Сквозные проекты (CJM, SRS, бэклог) и практические кейсы | **{req_examples}** |",
+        f"| **Требования и продуктовый анализ** | Сквозные проекты (CJM, SRS, бэклог) и практические кейсы | **{req_examples} кейсов** |",
         f"| **Диаграммы и архитектура** | BPMN 2.0, IDEF0, UML (Use Case, Class, Activity), System Design | **{diag_notes} кейсов / {diag_images} схем** |",
-        f"| **API и интеграции** | Спецификации OpenAPI 3.0 (YAML) и коллекции автотестов Postman | **{api_specs}** |",
-        f"| **Базы данных и SQL** | Практические SQL-скрипты (DDL/DML, CTE, оконные функции, PL/pgSQL) | **{sql_scripts}** |",
-        f"| **Python и анализ данных** | Скрипты обработки логов, алгоритмы и задачи в Pandas | **{py_examples}** |",
-        f"| **Шаблоны и шпаргалки** | Готовые шаблоны документов (`{req_templates}`) и рабочие конспекты (`{total_guides}`) | **{req_templates + total_guides}** |",
+        f"| **API и интеграции** | Спецификации OpenAPI 3.0 (YAML) и коллекции автотестов Postman | **{api_specs} файлов** |",
+        f"| **Базы данных и SQL** | Практические SQL-скрипты (DDL/DML, CTE, оконные функции, PL/pgSQL) | **{sql_scripts} скриптов** |",
+        f"| **Python и анализ данных** | Скрипты обработки логов, алгоритмы и задачи в Pandas | **{py_examples} кейсов** |",
+        f"| **Шаблоны и шпаргалки** | Готовые шаблоны документов (`{req_templates}`) и рабочие конспекты (`{total_guides}`) | **{req_templates + total_guides} документов** |",
     ]
     return "\n".join(lines)
 
@@ -62,7 +62,7 @@ def fix_relative_paths(text: str, folder_prefix: str) -> str:
     return text
 
 
-def render_spoiler(rel_path: str, title: str, root_prefix: str = "", code_lang: str = "") -> str:
+def render_spoiler(rel_path: str, title: str, root_prefix: str = "", code_lang: str = "", large_summary: bool = False) -> str:
     file_path = ROOT / rel_path
     if not file_path.exists():
         return f"<!-- Файл не найден: {rel_path} -->"
@@ -80,14 +80,16 @@ def render_spoiler(rel_path: str, title: str, root_prefix: str = "", code_lang: 
             body = fix_relative_paths(body, root_prefix)
 
     link_target = f"./{rel_path.split('/', 1)[1]}" if not root_prefix else f"./{rel_path}"
+    summary_tag = f"<summary><h3>{title}</h3></summary>" if large_summary else f"<summary><b>{title}</b></summary><br>"
 
     return (
         f"<details>\n"
-        f"<summary><b>{title}</b></summary><br>\n\n"
+        f"{summary_tag}\n\n"
         f"{body}\n\n"
         f"📄 [Открыть исходный файл]({link_target})\n"
         f"</details>"
     )
+
 
 
 def replace_block(text: str, marker: str, replacement: str) -> str:
@@ -237,7 +239,10 @@ def update_root_readme() -> None:
         ("git/README.md", "🐙 7. Git, Markdown и контроль версий (Шпаргалки)", "git"),
     ]
 
-    rendered_sections = [render_spoiler(path, title, root_prefix=prefix) for path, title, prefix in sections]
+        rendered_sections = [
+        render_spoiler(path, title, root_prefix=prefix, large_summary=True)
+        for path, title, prefix in sections
+    ]
 
     content = readme_path.read_text(encoding="utf-8")
     content = replace_block(content, "STATS_TABLE", build_stats_table())
