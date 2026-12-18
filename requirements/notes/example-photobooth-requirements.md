@@ -60,35 +60,32 @@
 ```plantuml
 @startuml
 left to right direction
-skinparam handwritten false
-skinparam monochrome false
-skinparam shadowing false
 
-actor "Пользователь" as User
-actor "Банковский эквайринг" as Bank <<External System>>
-actor "Instagram Graph API" as InstaAPI <<External System>>
+actor "Пользователь" as user
+actor "Instagram Graph API" as ig <<External System>>
+actor "Банковский эквайринг" as bank <<External System>>
 
 rectangle "ПО Фотоавтомата" {
-    usecase "Распечатать фотографии" as UC_Print
-    usecase "Авторизоваться по логину Instagram" as UC_Insta
-    usecase "Подключить устройство по USB" as UC_Usb
-    usecase "Сформировать пакет для печати" as UC_Pack
-    usecase "Оплатить заказ картой" as UC_Pay
+  usecase "Распечатать фотографии" as UC_Print
+  usecase "Загрузить фотографии" as UC_Upload
+  usecase "Авторизоваться и загрузить из Instagram" as UC_IG
+  usecase "Подключить устройство и загрузить по USB" as UC_USB
+  usecase "Сформировать пакет для печати" as UC_Pack
+  usecase "Оплатить заказ картой" as UC_Pay
+
+  UC_Print ..> UC_Upload : <<include>>
+  UC_Print ..> UC_Pack : <<include>>
+  UC_Print ..> UC_Pay : <<include>>
+
+  UC_Upload <|-- UC_IG
+  UC_Upload <|-- UC_USB
 }
 
-User -- UC_Print
+user -- UC_Print
+UC_IG -- ig
+UC_Pay -- bank
+@enduml
 
-UC_Print ..> UC_Pack : <<include>>
-UC_Print ..> UC_Pay : <<include>>
-
-' Исправленное направление стрелок extend (от базового к расширениям)
-UC_Print ..> UC_Insta : <<extend>>
-UC_Print ..> UC_Usb : <<extend>>
-
-' Исправленная связь с внешними системами (линия без стрелки на конце)
-UC_Insta -- InstaAPI
-UC_Pay -- Bank
-@endum
 ```
 
 </details>
