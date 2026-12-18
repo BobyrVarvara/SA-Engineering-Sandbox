@@ -13,7 +13,12 @@ on:
       - 'python/**'
       - 'git/**'
       - '.github/scripts/build_docs.py'
+      - '.github/workflows/update-readme.yml'
   workflow_dispatch:
+
+permissions:
+  contents: write
+
 
 jobs:
   build-docs:
