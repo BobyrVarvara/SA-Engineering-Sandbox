@@ -79,16 +79,22 @@ def render_spoiler(rel_path: str, title: str, root_prefix: str = "", code_lang: 
         if root_prefix:
             body = fix_relative_paths(body, root_prefix)
 
-    link_target = f"./{rel_path.split('/', 1)[1]}" if not root_prefix else f"./{rel_path}"
+        link_target = f"./{rel_path.split('/', 1)[1]}" if not root_prefix else f"./{rel_path}"
     summary_tag = f"<summary><h3>{title}</h3></summary>" if large_summary else f"<summary><b>{title}</b></summary><br>"
+    footer_link = (
+        f"📁 [Перейти в раздел целиком]({link_target})"
+        if large_summary
+        else f"📄 [Открыть исходный файл]({link_target})"
+    )
 
     return (
         f"<details>\n"
         f"{summary_tag}\n\n"
         f"{body}\n\n"
-        f"📄 [Открыть исходный файл]({link_target})\n"
+        f"{footer_link}\n"
         f"</details>"
     )
+
 
 
 
