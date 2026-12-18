@@ -95,7 +95,7 @@ def replace_block(text: str, marker: str, replacement: str) -> str:
         rf"(<!-- START_{marker} -->).*?(<!-- END_{marker} -->)",
         flags=re.DOTALL,
     )
-    return pattern.sub(rf"\1\n{replacement}\n\2", text)
+    return pattern.sub(lambda m: f"{m.group(1)}\n{replacement}\n{m.group(2)}", text)
 
 
 def update_section_readme(readme_rel: str, blocks: dict) -> None:
