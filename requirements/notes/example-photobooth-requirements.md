@@ -46,12 +46,12 @@
 
 *Граница проектирования (System Boundary) — программное обеспечение фотоавтомата. Внешний банковский эквайринг и сервера Instagram Graph API вынесены как Secondary Actors (Внешние системы), так как взаимодействие с ними носит интеграционный характер.*
 
-<p align="left">  
-    <a href="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/42f7e421e145d73750b5055d877dc74199634f83/diagrams/img/use-case-diagram-photobooth.png" target="_blank">
-      <img src="https://github.com/BobyrVarvara/SA-Engineering-Sandbox/blob/42f7e421e145d73750b5055d877dc74199634f83/diagrams/img/use-case-diagram-photobooth.png"  width="100%">
-    </a>
-    <br>
-  </p>
+<p align="left">
+  <a href="../../diagrams/img/use-case-diagram-photobooth.png" target="_blank">
+    <img src="../../diagrams/img/use-case-diagram-photobooth.png" alt="Use Case диаграмма ПО Фотоавтомата" width="90%">
+  </a>
+</p>
+
 
 <blockquote>
 <details>
