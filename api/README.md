@@ -1,25 +1,20 @@
-# Проектирование API и системных интеграций
+# Проектирование и тестирование API
 
-В этом разделе собраны артефакты по проектированию и документированию RESTful API в стандарте **OpenAPI 3.0 (Swagger)** на примере сквозного кейса кинотеатра «Искорка».
+Здесь собрала примеры проектирования REST API в стандарте **OpenAPI 3.0 (Swagger)** на кейсе кинотеатра «Искорка» и автотесты в **Postman**.
 
-### Стек и применяемые практики
-* **Архитектура и стили:** RESTful API (ресурсно-ориентированный подход, CRUDL, иерархия эндпоинтов).
-* **Спецификации и форматы:** OpenAPI 3.0 (YAML), сериализация данных в `JSON` и `XML`.
-* **Надежность и производительность:** пагинация списков (`page_number/page_size` и `limit/offset`), унифицированная обработка HTTP-ошибок (`400`, `401`, `403`, `404`, `500`).
-* **Развитие домена:** расширение базового контракта под программу лояльности (бонусные карты, начисления, списания) и аналитическую отчетность.
-* **Тестирование и верификация API:** Postman (параметризация стендов через переменные окружения, написание автотестов на JavaScript для проверки статус-кодов, времени отклика и пагинации).
-
+* **Спецификации:** OpenAPI 3.0 (YAML), форматы `JSON` и `XML`, пагинация списков (`page_number/page_size` и `limit/offset`), единая схема HTTP-ошибок (`400`, `401`, `403`, `404`, `500`).
+* **Развитие контракта:** поэтапное расширение API от базового расписания и бронирования до бонусных карт и отчётности.
+* **Тестирование:** коллекция CRUD-запросов в Postman с переменными окружения и проверками на JavaScript.
 
 ---
 
-### Структура раздела
+## Состав раздела
 
-| Папка / Файл | Описание артефакта |
+| Папка / Файл | Что внутри |
 | :--- | :--- |
-| [`notes/rest-api-cinema-iskorka.md`](./notes/rest-api-cinema-iskorka.md) | **Аналитическое описание кейса:** бизнес-контекст, логическая модель данных (таблицы и атрибуты) и сводная карта методов API. |
-| [`src/cinema-iskorka-openapi-v1.yaml`](./src/src/cinema-iskorka-openapi-v1.yaml) | **OpenAPI v1.0 (Базовый контур):** расписание сеансов, бронирование/отмена билетов, постраничная пагинация (`page_number`, `page_size`). |
-| [`src/cinema-iskorka-openapi-v2.yaml`](./src/cinema-iskorka-openapi-v2.yaml) | **OpenAPI v1.1 (Оптимизация и интеграции):** переход на `limit/offset` пагинацию, добавление поддержки `application/xml` и кодов ошибок. |
-| [`src/cinema-iskorka-openapi-v3.yaml`](./src/cinema-iskorka-openapi-v3.yaml) | **OpenAPI v2.0 (Финальная версия):** полный контракт с модулем бонусной программы (карты, начисления 10%, списания до 50%) и отчетами. |
-| [`notes/postman-api-testing.md`](./notes/postman-api-testing.md) | **Тестирование REST API в Postman:** разбор коллекции CRUD-запросов, настройка переменных окружения и примеры JS-автотестов. |
-| [`src/postman-users-crud.json`](./src/postman-users-crud.json) | **Postman Collection (JSON):** экспортированная коллекция запросов (`GET`, `POST`, `PUT`, `DELETE`) со встроенными тестами (`pm.test`). |
-
+| [`notes/rest-api-cinema-iskorka.md`](./notes/rest-api-cinema-iskorka.md) | Описание кейса кинотеатра «Искорка», таблицы данных и сводный список методов API. |
+| [`src/cinema-iskorka-openapi-v1.yaml`](./src/cinema-iskorka-openapi-v1.yaml) | **OpenAPI v1.0:** базовое расписание сеансов, бронирование билетов и пагинация `page_number`/`page_size`. |
+| [`src/cinema-iskorka-openapi-v2.yaml`](./src/cinema-iskorka-openapi-v2.yaml) | **OpenAPI v1.1:** переход на `limit`/`offset`, добавление `XML` и унифицированных ошибок. |
+| [`src/cinema-iskorka-openapi-v3.yaml`](./src/cinema-iskorka-openapi-v3.yaml) | **OpenAPI v2.0:** финальная версия с бонусными картами, начислениями (10%), списаниями (до 50%) и отчётами. |
+| [`notes/postman-api-testing.md`](./notes/postman-api-testing.md) | Разбор коллекции CRUD-запросов в Postman, настройка переменных и примеры JS-тестов. |
+| [`src/postman-users-crud.json`](./src/postman-users-crud.json) | Экспортированная коллекция Postman (`GET`, `POST`, `PUT`, `DELETE`) с автотестами. |
